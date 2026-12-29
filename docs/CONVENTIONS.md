@@ -37,6 +37,7 @@ com.hgd.wedding
 | 판매자(업체) | `seller`, `sellerId`(값은 `member.id`) | `vendor`, `company`, `shop` |
 | 공구 | `groupbuy`, `Groupbuy` | `group_buy`, `GroupBuy` |
 | 선점 | `slot_hold` | `lock` |
+| 홀딩 | `payment_hold` | `hold` |
 | 예약 | `reservation` | `booking` |
 | 예치금 | `wallet` | `deposit` |
 | 주문서 | `orders`, `Order` | `checkout` |
@@ -44,7 +45,7 @@ com.hgd.wedding
 | 하위 주문(상품마다 하나) | `sub_order` | `participation_order` |
 
 - `ARCHITECTURE.md`의 `checkout`은 테이블과 엔티티에서 `orders`, `Order`입니다. API 경로를 바꿀지는 아직 정하지 않았으므로 `/api/v1/checkouts`를 씁니다.
-- 상태 enum은 `{엔티티}Status`로 짓고 값은 `UPPER_SNAKE`로 씁니다. 취소는 `CANCELED`(L 하나)입니다.
+- enum 이름은 엔티티 이름으로 시작합니다. 상태는 `{엔티티}Status`이고, 그 밖에는 `OrderItemType`처럼 짓습니다. 값은 `UPPER_SNAKE`로 쓰고 취소는 `CANCELED`(L 하나)입니다.
 - JSON 필드는 컬럼 이름의 camelCase입니다. 예: `order_item_id` → `orderItemId`
 - 줄임말을 쓰지 않습니다. 예: `rcrtEndAt` 대신 `recruitEndAt`
 
@@ -69,11 +70,11 @@ com.hgd.wedding
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class Order extends BaseCreatedEntity {
+public class Order extends BaseEntity {
 ```
 
 - 롬복 애너테이션은 위 네 개를 씁니다. `@Setter`와 `@Data`는 쓰지 않고, 상태는 `cancel()`처럼 뜻이 드러나는 메서드로 바꿉니다.
-- `created_at`, `updated_at`은 `BaseEntity`를 상속해 채웁니다. `created_at`만 있는 테이블은 `BaseCreatedEntity`를 상속합니다.
+- 모든 엔티티는 `BaseEntity`를 상속해 `created_at`, `updated_at`을 채웁니다. 추가만 하는 이력, 원장, 이벤트 기록도 같습니다.
 - 연관관계는 같은 도메인 안에서만 걸고 `fetch = FetchType.LAZY`를 적습니다. 다른 도메인은 `Long` ID로만 참조합니다.
 - 필수 컬럼에는 `nullable = false`를, 문자열에는 `length`를 적습니다.
 - 기본값은 `@Builder.Default`와 `@ColumnDefault`에 함께 적습니다. `@Builder.Default`가 없으면 빌더가 필드의 초깃값을 무시합니다.
@@ -81,14 +82,14 @@ public class Order extends BaseCreatedEntity {
 | 종류 | 컬럼 | Java |
 | --- | --- | --- |
 | PK | `id BIGINT` (IDENTITY) | `Long` |
-| 금액(원) | `_amount BIGINT` | `long` |
+| 금액(원) | `_amount BIGINT` (행에 금액이 하나면 `amount`) | `long` |
 | 비율(%) | `_rate NUMERIC(5,2)` | `BigDecimal` |
 | 시각(한국 시간) | `_at TIMESTAMP(6)` | `LocalDateTime` |
 | 상태 | `status VARCHAR(30)` | enum, `@Enumerated(EnumType.STRING)` |
 | 불리언 | `is_` BOOLEAN | `boolean` |
-| 당시 값 보존 | `_snapshot` | 원본과 같은 타입 |
+| 다른 도메인에서 복사해 둔 당시 값 | `_snapshot` (ID 컬럼은 `{대상}_id` 그대로) | 원본과 같은 타입 |
 
-- 인덱스는 `idx_{테이블}_{컬럼}`, 유니크 제약은 `uk_{테이블}_{컬럼}`입니다.
+- 인덱스는 `idx_{테이블}_{컬럼}`, 유니크 제약은 `uk_{테이블}_{컬럼}`입니다. 컬럼 이름은 줄이지 않고 모두 적습니다.
 - 이벤트 처리 기록 테이블은 `{도메인}_processed_event`이고 `(event_id, event_type)`에 유니크 제약을 둡니다.
 - 테이블 구조는 담당자만 바꿉니다. 다른 도메인이 참조하는 테이블이나 컬럼의 이름·타입을 바꾸거나 삭제할 때는 팀 채널에 먼저 알립니다.
 
@@ -132,7 +133,7 @@ public class Order extends BaseCreatedEntity {
 ```
 Fix: 선점 전에도 주문서 항목을 저장할 수 있게 변경
 
-- order_item.hold_id의 필수 조건 제거
+- order_item.slot_hold_id의 필수 조건 제거
 - 주문서 항목을 먼저 저장하는 순서를 테스트로 추가
 ```
 
