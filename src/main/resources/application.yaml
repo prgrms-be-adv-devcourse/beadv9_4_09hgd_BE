@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: groupbuy
+  profiles:
+    default: local
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:groupbuy}
+    username: ${DB_USERNAME:groupbuy}
+    password: ${DB_PASSWORD:groupbuy}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
