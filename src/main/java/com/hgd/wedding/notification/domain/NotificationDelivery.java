@@ -26,7 +26,7 @@ import org.hibernate.annotations.ColumnDefault;
 
 /** 실제 발송 시도 기록. */
 @Entity
-@Table(name = "notification_delivery")
+@Table(name = "notification_delivery", schema = "notification")
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

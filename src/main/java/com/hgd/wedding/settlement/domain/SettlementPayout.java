@@ -28,6 +28,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "settlement_payout",
+	schema = "settlement",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uk_settlement_payout_payout_request_key", columnNames = "payout_request_key"),
 		@UniqueConstraint(name = "uk_settlement_payout_settlement_id_attempt_count", columnNames = {"settlement_id", "attempt_count"})

@@ -25,6 +25,7 @@ import org.hibernate.type.SqlTypes;
 @Entity
 @Table(
 	name = "payment_request",
+	schema = "payment",
 	uniqueConstraints = @UniqueConstraint(name = "uk_payment_request_idempotency_key", columnNames = "idempotency_key")
 )
 @Getter

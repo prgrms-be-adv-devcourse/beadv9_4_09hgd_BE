@@ -27,6 +27,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "settlement_item",
+	schema = "settlement",
 	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_item_sub_order_id", columnNames = "sub_order_id"),
 	indexes = {
 		@Index(name = "idx_settlement_item_settlement_id_usage_confirmed_at_snapshot", columnList = "settlement_id, usage_confirmed_at_snapshot"),

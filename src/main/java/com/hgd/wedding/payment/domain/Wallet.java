@@ -23,6 +23,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "wallet",
+	schema = "payment",
 	uniqueConstraints = @UniqueConstraint(name = "uk_wallet_member_id", columnNames = "member_id")
 )
 @Getter

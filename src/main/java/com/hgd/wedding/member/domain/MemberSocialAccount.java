@@ -28,6 +28,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "member_social_account",
+	schema = "member",
 	uniqueConstraints = @UniqueConstraint(name = "uk_member_social_account_provider_provider_user_id", columnNames = {"provider", "provider_user_id"}),
 	indexes = @Index(name = "idx_member_social_account_member_id", columnList = "member_id")
 )

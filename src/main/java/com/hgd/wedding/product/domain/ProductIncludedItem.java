@@ -23,6 +23,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "product_included_item",
+	schema = "product",
 	indexes = @Index(name = "idx_product_included_item_product_id_sort_order", columnList = "product_id, sort_order")
 )
 @Getter

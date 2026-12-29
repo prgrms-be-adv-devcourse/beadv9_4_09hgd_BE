@@ -29,6 +29,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "payment_withdrawal",
+	schema = "payment",
 	indexes = {
 		@Index(name = "idx_payment_withdrawal_wallet_id", columnList = "wallet_id"),
 		@Index(name = "idx_payment_withdrawal_payment_charge_id", columnList = "payment_charge_id"),

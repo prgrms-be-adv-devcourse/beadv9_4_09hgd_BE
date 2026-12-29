@@ -27,6 +27,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "member",
+	schema = "member",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uk_member_email", columnNames = "email"),
 		@UniqueConstraint(name = "uk_member_phone_number_hash", columnNames = "phone_number_hash")

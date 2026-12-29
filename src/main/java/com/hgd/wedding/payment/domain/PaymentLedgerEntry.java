@@ -25,6 +25,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "payment_ledger_entry",
+	schema = "payment",
 	indexes = {
 		@Index(name = "idx_payment_ledger_entry_wallet_id_created_at", columnList = "wallet_id, created_at"),
 		@Index(name = "idx_payment_ledger_entry_payment_request_id", columnList = "payment_request_id"),

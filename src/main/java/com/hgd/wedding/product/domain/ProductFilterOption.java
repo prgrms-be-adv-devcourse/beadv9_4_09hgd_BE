@@ -26,6 +26,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "product_filter_option",
+	schema = "product",
 	uniqueConstraints = @UniqueConstraint(name = "uk_product_filter_option_category_option_code", columnNames = {"category", "option_code"}),
 	indexes = @Index(name = "idx_product_filter_option_product_filter_group_id_sort_order", columnList = "product_filter_group_id, sort_order")
 )

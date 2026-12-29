@@ -27,6 +27,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "member_terms_agreement",
+	schema = "member",
 	indexes = @Index(name = "idx_member_terms_agreement_member_id_terms_type_agreed_at", columnList = "member_id, terms_type, agreed_at")
 )
 @Getter

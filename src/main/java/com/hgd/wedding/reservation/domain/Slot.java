@@ -25,6 +25,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "slot",
+	schema = "reservation",
 	uniqueConstraints = @UniqueConstraint(name = "uk_slot_product_id_slot_date_start_time", columnNames = {"product_id", "slot_date", "start_time"})
 )
 @Getter

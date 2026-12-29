@@ -21,6 +21,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "cart_item",
+	schema = "cart",
 	uniqueConstraints = @UniqueConstraint(name = "uk_cart_item_member_id_slot_id", columnNames = {"member_id", "slot_id"}),
 	indexes = @Index(name = "idx_cart_item_member_id", columnList = "member_id")
 )

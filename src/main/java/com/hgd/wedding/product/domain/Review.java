@@ -26,6 +26,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "review",
+	schema = "product",
 	uniqueConstraints = @UniqueConstraint(name = "uk_review_order_item_id", columnNames = "order_item_id"),
 	indexes = {
 		@Index(name = "idx_review_product_id_created_at", columnList = "product_id, created_at"),

@@ -26,6 +26,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "member_withdrawal_archive",
+	schema = "member",
 	uniqueConstraints = @UniqueConstraint(name = "uk_member_withdrawal_archive_member_id", columnNames = "member_id"),
 	indexes = @Index(name = "idx_member_withdrawal_archive_retention_expires_at", columnList = "retention_expires_at")
 )
