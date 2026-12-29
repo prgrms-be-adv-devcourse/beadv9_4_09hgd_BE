@@ -57,6 +57,7 @@ public class SlotHold extends BaseEntity {
 	@Column(nullable = false)
 	private Long orderId;
 
+	/** 주문 도메인의 checkout_item ID. */
 	@Column(nullable = false)
 	private Long orderItemId;
 

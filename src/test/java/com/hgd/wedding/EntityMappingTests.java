@@ -11,6 +11,10 @@ import com.hgd.wedding.groupbuy.domain.SlotHoldStatus;
 import com.hgd.wedding.groupbuy.domain.SlotStatus;
 import com.hgd.wedding.member.domain.Member;
 import com.hgd.wedding.member.domain.MemberRole;
+import com.hgd.wedding.order.domain.Checkout;
+import com.hgd.wedding.order.domain.CheckoutItem;
+import com.hgd.wedding.order.domain.CheckoutStatus;
+import com.hgd.wedding.order.domain.ItemType;
 import com.hgd.wedding.payment.domain.PaymentRequest;
 import com.hgd.wedding.payment.domain.PaymentRequestStatus;
 import com.hgd.wedding.payment.domain.PaymentRequestType;
@@ -72,6 +76,37 @@ class EntityMappingTests {
 	}
 
 	@Test
+	void 주문서_항목을_먼저_저장하고_그_ID로_선점한다() {
+		Checkout checkout = Checkout.builder()
+			.memberId(1L)
+			.status(CheckoutStatus.HELD)
+			.totalAmount(1_000_000)
+			.expiresAt(NOW.plusMinutes(15))
+			.build();
+		em.persist(checkout);
+		Slot slot = saveSlot();
+		CheckoutItem item = CheckoutItem.builder()
+			.checkout(checkout)
+			.cartItemId(1L)
+			.itemType(ItemType.NORMAL)
+			.productId(1L)
+			.sellerId(1L)
+			.productName("스튜디오 촬영")
+			.price(1_000_000)
+			.feeRate(5)
+			.slotId(slot.getId())
+			.slotStartAt(NOW)
+			.build();
+		em.persist(item);
+
+		SlotHold hold = saveSlotHold(slot, item.getId());
+		em.flush();
+
+		assertThat(item.getHoldId()).isNull();
+		assertThat(hold.getOrderItemId()).isEqualTo(item.getId());
+	}
+
+	@Test
 	void 결제_요청의_응답은_JSON으로_저장된다() {
 		PaymentRequest request = PaymentRequest.builder()
 			.idempotencyKey("hold:100")
@@ -103,7 +138,7 @@ class EntityMappingTests {
 		return slot;
 	}
 
-	private Reservation saveReservation(Slot slot, Long orderItemId, ReservationStatus status) {
+	private SlotHold saveSlotHold(Slot slot, Long orderItemId) {
 		SlotHold hold = SlotHold.builder()
 			.slot(slot)
 			.memberId(1L)
@@ -113,6 +148,11 @@ class EntityMappingTests {
 			.expiresAt(NOW.plusMinutes(15))
 			.build();
 		em.persist(hold);
+		return hold;
+	}
+
+	private Reservation saveReservation(Slot slot, Long orderItemId, ReservationStatus status) {
+		SlotHold hold = saveSlotHold(slot, orderItemId);
 		Reservation reservation = Reservation.builder()
 			.slot(slot)
 			.slotHold(hold)

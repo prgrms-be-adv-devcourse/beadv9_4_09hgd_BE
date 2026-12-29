@@ -67,7 +67,7 @@ public class CheckoutItem {
 	@Column(nullable = false)
 	private LocalDateTime slotStartAt;
 
-	@Column(nullable = false)
+	/** 슬롯 선점 ID. 주문서를 먼저 저장하고 선점한 뒤 채우므로 그 전에는 NULL. */
 	private Long holdId;
 
 }
