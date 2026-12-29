@@ -55,6 +55,10 @@ public class OrderItem extends BaseEntity {
 	@Column(nullable = false)
 	private Long sellerId;
 
+	/** 주문 당시 업체명. 주문서를 만들 때 회원 도메인에서 받아 저장하고, 이후 업체명이 바뀌어도 고치지 않는다. */
+	@Column(nullable = false, length = 100)
+	private String sellerNameSnapshot;
+
 	@Column(nullable = false, length = 100)
 	private String productNameSnapshot;
 
