@@ -41,12 +41,12 @@ public class Wallet extends BaseEntity {
 	@Builder.Default
 	@ColumnDefault("0")
 	@Column(nullable = false)
-	private long availableBalance = 0;
+	private long availableAmount = 0;
 
 	@Builder.Default
 	@ColumnDefault("0")
 	@Column(nullable = false)
-	private long heldBalance = 0;
+	private long heldAmount = 0;
 
 	@Version
 	@ColumnDefault("0")

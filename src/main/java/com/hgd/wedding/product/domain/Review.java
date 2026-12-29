@@ -26,12 +26,12 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "review",
-	uniqueConstraints = @UniqueConstraint(name = "uk_review_order_item", columnNames = "order_item_id"),
+	uniqueConstraints = @UniqueConstraint(name = "uk_review_order_item_id", columnNames = "order_item_id"),
 	indexes = {
-		@Index(name = "idx_review_product_created", columnList = "product_id, created_at"),
-		@Index(name = "idx_review_product_rating", columnList = "product_id, rating"),
-		@Index(name = "idx_review_member_created", columnList = "member_id, created_at"),
-		@Index(name = "idx_review_created", columnList = "created_at")
+		@Index(name = "idx_review_product_id_created_at", columnList = "product_id, created_at"),
+		@Index(name = "idx_review_product_id_rating", columnList = "product_id, rating"),
+		@Index(name = "idx_review_member_id_created_at", columnList = "member_id, created_at"),
+		@Index(name = "idx_review_created_at", columnList = "created_at")
 	}
 )
 @Getter

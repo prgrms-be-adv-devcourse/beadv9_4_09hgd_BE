@@ -14,6 +14,7 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 import java.time.LocalDateTime;
 
@@ -25,22 +26,22 @@ import lombok.NoArgsConstructor;
 
 import org.hibernate.annotations.ColumnDefault;
 
-/** 출금·카드 환불. */
+/** 충전·카드 결제. */
 @Entity
 @Table(
-	name = "withdrawal",
+	name = "payment_charge",
+	uniqueConstraints = @UniqueConstraint(name = "uk_payment_charge_pg_order_id", columnNames = "pg_order_id"),
 	indexes = {
-		@Index(name = "idx_withdrawal_wallet", columnList = "wallet_id"),
-		@Index(name = "idx_withdrawal_charge", columnList = "charge_id"),
-		@Index(name = "idx_withdrawal_sub_order", columnList = "sub_order_id"),
-		@Index(name = "idx_withdrawal_status_created", columnList = "status, created_at")
+		@Index(name = "idx_payment_charge_wallet_id", columnList = "wallet_id"),
+		@Index(name = "idx_payment_charge_order_id", columnList = "order_id"),
+		@Index(name = "idx_payment_charge_status_created_at", columnList = "status, created_at")
 	}
 )
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class Withdrawal extends BaseEntity {
+public class PaymentCharge extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -50,37 +51,31 @@ public class Withdrawal extends BaseEntity {
 	@JoinColumn(name = "wallet_id", nullable = false)
 	private Wallet wallet;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "charge_id", nullable = false)
-	private Charge charge;
+	private Long orderId;
 
-	private Long subOrderId;
+	@Column(nullable = false, length = 64)
+	private String pgOrderId;
+
+	@Column(length = 512)
+	private String pgPaymentKey;
 
 	@Column(nullable = false)
 	private long amount;
 
-	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 20)
-	private WithdrawalMethod method;
+	@Builder.Default
+	@ColumnDefault("0")
+	@Column(nullable = false)
+	private long withdrawnAmount = 0;
 
 	@Builder.Default
 	@Enumerated(EnumType.STRING)
-	@ColumnDefault("'PROCESSING'")
-	@Column(nullable = false, length = 20)
-	private WithdrawalStatus status = WithdrawalStatus.PROCESSING;
-
-	@Column(length = 10)
-	private String bankCode;
-
-	@Column(length = 512)
-	private String accountNumber;
-
-	@Column(length = 50)
-	private String accountHolder;
+	@ColumnDefault("'READY'")
+	@Column(nullable = false, length = 30)
+	private PaymentChargeStatus status = PaymentChargeStatus.READY;
 
 	@Column(length = 100)
 	private String failureCode;
 
-	private LocalDateTime completedAt;
+	private LocalDateTime approvedAt;
 
 }

@@ -1,6 +1,6 @@
 package com.hgd.wedding.notification.domain;
 
-public enum DeliveryStatus {
+public enum NotificationDeliveryStatus {
 
 	PENDING,
 	SENT,

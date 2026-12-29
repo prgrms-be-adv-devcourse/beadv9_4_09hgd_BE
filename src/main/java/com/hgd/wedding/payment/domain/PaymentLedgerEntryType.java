@@ -1,6 +1,6 @@
 package com.hgd.wedding.payment.domain;
 
-public enum LedgerEntryType {
+public enum PaymentLedgerEntryType {
 
 	CHARGE,
 	HOLD,

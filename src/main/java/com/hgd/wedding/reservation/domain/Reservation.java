@@ -29,7 +29,10 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "reservation",
-	uniqueConstraints = @UniqueConstraint(name = "uk_reservation_order_item_id", columnNames = "order_item_id"),
+	uniqueConstraints = {
+		@UniqueConstraint(name = "uk_reservation_slot_hold_id", columnNames = "slot_hold_id"),
+		@UniqueConstraint(name = "uk_reservation_order_item_id", columnNames = "order_item_id")
+	},
 	indexes = {
 		@Index(name = "idx_reservation_slot_id", columnList = "slot_id"),
 		@Index(name = "idx_reservation_member_id_status", columnList = "member_id, status"),

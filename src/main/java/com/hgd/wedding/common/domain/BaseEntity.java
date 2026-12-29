@@ -1,18 +1,26 @@
 package com.hgd.wedding.common.domain;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
 
 import java.time.LocalDateTime;
 
 import lombok.Getter;
 
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-/** 생성 시각과 수정 시각이 있는 테이블의 공통 컬럼. */
+/** 모든 테이블의 공통 컬럼. */
 @Getter
 @MappedSuperclass
-public abstract class BaseEntity extends BaseCreatedEntity {
+@EntityListeners(AuditingEntityListener.class)
+public abstract class BaseEntity {
+
+	@CreatedDate
+	@Column(nullable = false, updatable = false)
+	private LocalDateTime createdAt;
 
 	@LastModifiedDate
 	@Column(nullable = false)

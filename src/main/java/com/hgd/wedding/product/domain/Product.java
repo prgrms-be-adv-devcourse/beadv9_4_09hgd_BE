@@ -28,10 +28,10 @@ import org.hibernate.annotations.ColumnDefault;
 @Table(
 	name = "product",
 	indexes = {
-		@Index(name = "idx_product_seller_status", columnList = "seller_id, status"),
-		@Index(name = "idx_product_status_category_created", columnList = "status, category, created_at"),
-		@Index(name = "idx_product_status_category_price", columnList = "status, category, base_price_amount"),
-		@Index(name = "idx_product_status_region", columnList = "status, region_sido_code, region_sigungu_code")
+		@Index(name = "idx_product_seller_id_status", columnList = "seller_id, status"),
+		@Index(name = "idx_product_status_category_created_at", columnList = "status, category, created_at"),
+		@Index(name = "idx_product_status_category_base_price_amount", columnList = "status, category, base_price_amount"),
+		@Index(name = "idx_product_status_region_sido_code_region_sigungu_code", columnList = "status, region_sido_code, region_sigungu_code")
 	}
 )
 @Getter

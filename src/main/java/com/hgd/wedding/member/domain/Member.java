@@ -80,7 +80,7 @@ public class Member extends BaseEntity {
 	@Column(nullable = false)
 	private int failedLoginCount = 0;
 
-	private LocalDateTime lockedUntil;
+	private LocalDateTime lockExpiresAt;
 
 	private LocalDateTime withdrawnAt;
 

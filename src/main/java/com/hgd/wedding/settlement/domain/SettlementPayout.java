@@ -29,8 +29,8 @@ import lombok.NoArgsConstructor;
 @Table(
 	name = "settlement_payout",
 	uniqueConstraints = {
-		@UniqueConstraint(name = "uk_settlement_payout_request_key", columnNames = "payout_request_key"),
-		@UniqueConstraint(name = "uk_settlement_payout_settlement_attempt", columnNames = {"settlement_id", "attempt_count"})
+		@UniqueConstraint(name = "uk_settlement_payout_payout_request_key", columnNames = "payout_request_key"),
+		@UniqueConstraint(name = "uk_settlement_payout_settlement_id_attempt_count", columnNames = {"settlement_id", "attempt_count"})
 	},
 	indexes = @Index(name = "idx_settlement_payout_status", columnList = "status")
 )

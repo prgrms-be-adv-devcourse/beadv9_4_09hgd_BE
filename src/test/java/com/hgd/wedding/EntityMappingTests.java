@@ -5,14 +5,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.hgd.wedding.member.domain.Member;
 import com.hgd.wedding.member.domain.MemberRole;
-import com.hgd.wedding.order.domain.ItemType;
+import com.hgd.wedding.order.domain.OrderItemType;
 import com.hgd.wedding.order.domain.Order;
 import com.hgd.wedding.order.domain.OrderItem;
 import com.hgd.wedding.order.domain.OrderStatus;
 import com.hgd.wedding.order.domain.SubOrder;
 import com.hgd.wedding.order.domain.SubOrderStatus;
-import com.hgd.wedding.payment.domain.Hold;
-import com.hgd.wedding.payment.domain.HoldStatus;
+import com.hgd.wedding.payment.domain.PaymentHold;
+import com.hgd.wedding.payment.domain.PaymentHoldStatus;
 import com.hgd.wedding.payment.domain.PaymentRequest;
 import com.hgd.wedding.payment.domain.PaymentRequestStatus;
 import com.hgd.wedding.payment.domain.PaymentRequestType;
@@ -26,6 +26,7 @@ import com.hgd.wedding.reservation.domain.SlotStatus;
 
 import jakarta.persistence.EntityManager;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -93,28 +94,28 @@ class EntityMappingTests {
 		OrderItem item = OrderItem.builder()
 			.order(order)
 			.cartItemId(1L)
-			.itemType(ItemType.NORMAL)
+			.itemType(OrderItemType.NORMAL)
 			.productId(1L)
 			.sellerId(1L)
-			.productName("스튜디오 촬영")
-			.price(1_000_000)
-			.feeRate(5)
+			.productNameSnapshot("스튜디오 촬영")
+			.priceAmountSnapshot(1_000_000)
+			.feeRateSnapshot(new BigDecimal("5.00"))
 			.slotId(slot.getId())
-			.slotStartAt(NOW)
+			.slotStartAtSnapshot(NOW)
 			.build();
 		em.persist(item);
 
 		SubOrder subOrder = SubOrder.builder()
 			.orderItem(item)
 			.order(order)
-			.itemType(ItemType.NORMAL)
+			.itemType(OrderItemType.NORMAL)
 			.memberId(1L)
 			.sellerId(1L)
 			.productId(1L)
-			.productName("스튜디오 촬영")
+			.productNameSnapshot("스튜디오 촬영")
 			.amount(1_000_000)
-			.feeRate(5)
-			.slotStartAt(NOW)
+			.feeRateSnapshot(new BigDecimal("5.00"))
+			.slotStartAtSnapshot(NOW)
 			.status(SubOrderStatus.PENDING_PAYMENT)
 			.build();
 		em.persist(subOrder);
@@ -122,18 +123,18 @@ class EntityMappingTests {
 		SlotHold slotHold = saveSlotHold(slot, item.getId());
 		Wallet wallet = Wallet.builder().memberId(1L).build();
 		em.persist(wallet);
-		Hold hold = Hold.builder()
+		PaymentHold hold = PaymentHold.builder()
 			.wallet(wallet)
 			.orderId(order.getId())
 			.subOrderId(subOrder.getId())
 			.sellerId(1L)
 			.amount(1_000_000)
-			.status(HoldStatus.HELD)
+			.status(PaymentHoldStatus.HELD)
 			.build();
 		em.persist(hold);
 		em.flush();
 
-		assertThat(item.getHoldId()).isNull();
+		assertThat(item.getSlotHoldId()).isNull();
 		assertThat(slotHold.getOrderItemId()).isEqualTo(item.getId());
 		assertThat(subOrder.getReservationId()).isNull();
 		assertThat(hold.getSubOrderId()).isEqualTo(subOrder.getId());

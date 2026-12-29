@@ -1,5 +1,7 @@
 package com.hgd.wedding.notification.domain;
 
+import com.hgd.wedding.common.domain.BaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -29,7 +31,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class NotificationDelivery {
+public class NotificationDelivery extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,13 +43,13 @@ public class NotificationDelivery {
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
-	private DeliveryChannel channel;
+	private NotificationDeliveryChannel channel;
 
 	@Builder.Default
 	@Enumerated(EnumType.STRING)
 	@ColumnDefault("'PENDING'")
 	@Column(nullable = false, length = 30)
-	private DeliveryStatus status = DeliveryStatus.PENDING;
+	private NotificationDeliveryStatus status = NotificationDeliveryStatus.PENDING;
 
 	@Builder.Default
 	@ColumnDefault("0")
