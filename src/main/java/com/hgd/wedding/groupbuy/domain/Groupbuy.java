@@ -27,6 +27,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "groupbuy",
+	schema = "groupbuy",
 	indexes = {
 		@Index(name = "idx_groupbuy_status_close_at", columnList = "status, close_at"),
 		@Index(name = "idx_groupbuy_product_id_status", columnList = "product_id, status"),

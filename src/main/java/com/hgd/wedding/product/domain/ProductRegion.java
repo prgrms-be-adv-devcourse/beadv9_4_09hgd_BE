@@ -21,6 +21,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "product_region",
+	schema = "product",
 	uniqueConstraints = @UniqueConstraint(name = "uk_product_region_sigungu_code", columnNames = "sigungu_code"),
 	indexes = @Index(name = "idx_product_region_sido_code_sigungu_code", columnList = "sido_code, sigungu_code")
 )

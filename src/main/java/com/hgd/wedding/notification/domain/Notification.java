@@ -27,6 +27,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "notification",
+	schema = "notification",
 	uniqueConstraints = @UniqueConstraint(name = "uk_notification_event_id", columnNames = "event_id"),
 	indexes = @Index(name = "idx_notification_member_id_is_read_created_at", columnList = "member_id, is_read, created_at")
 )

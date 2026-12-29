@@ -18,7 +18,7 @@ public enum SubOrderStatus {
 	CANCELED_BY_SELLER,
 	/** 업체 이용 완료 처리 */
 	SELLER_DONE,
-	/** 고객 이용확정 (또는 7일 후 자동 확정). 정산 여부는 settled_at으로 본다 */
+	/** 고객 이용확정 (업체 이용 완료 처리 후 8일째면 자동 확정). 정산 여부는 settled_at으로 본다 */
 	MEMBER_DONE
 
 }

@@ -27,6 +27,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "slot_hold",
+	schema = "reservation",
 	indexes = {
 		@Index(name = "idx_slot_hold_slot_id_status", columnList = "slot_id, status"),
 		@Index(name = "idx_slot_hold_groupbuy_id_status_expires_at", columnList = "groupbuy_id, status, expires_at"),

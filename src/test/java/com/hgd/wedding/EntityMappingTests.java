@@ -25,6 +25,7 @@ import com.hgd.wedding.reservation.domain.SlotHoldStatus;
 import com.hgd.wedding.reservation.domain.SlotStatus;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -158,10 +159,22 @@ class EntityMappingTests {
 		em.persist(request);
 		em.flush();
 
-		Object holdId = em.createNativeQuery("select response ->> 'holdId' from payment_request where id = :id")
+		Object holdId = em.createNativeQuery("select response ->> 'holdId' from payment.payment_request where id = :id")
 			.setParameter("id", request.getId())
 			.getSingleResult();
 		assertThat(holdId).isEqualTo("1");
+	}
+
+	@Test
+	void 모든_테이블은_도메인_패키지에_맞는_스키마에_있다() {
+		String basePackage = WeddingApplication.class.getPackageName() + ".";
+
+		assertThat(em.getMetamodel().getEntities()).isNotEmpty().allSatisfy(entity -> {
+			String domain = entity.getJavaType().getPackageName().substring(basePackage.length()).split("\\.")[0];
+			// order는 SQL 예약어라 스키마 이름만 orders로 쓴다.
+			String schema = domain.equals("order") ? "orders" : domain;
+			assertThat(entity.getJavaType().getAnnotation(Table.class).schema()).isEqualTo(schema);
+		});
 	}
 
 	private Slot saveSlot() {

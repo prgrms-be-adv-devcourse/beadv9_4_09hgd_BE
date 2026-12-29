@@ -24,6 +24,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "member_email_verification",
+	schema = "member",
 	indexes = @Index(name = "idx_member_email_verification_email_created_at", columnList = "email, created_at")
 )
 @Getter

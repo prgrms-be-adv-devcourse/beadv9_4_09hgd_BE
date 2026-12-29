@@ -25,6 +25,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "product_image_file",
+	schema = "product",
 	uniqueConstraints = @UniqueConstraint(name = "uk_product_image_file_storage_key", columnNames = "storage_key"),
 	indexes = @Index(name = "idx_product_image_file_status_created_at", columnList = "status, created_at")
 )

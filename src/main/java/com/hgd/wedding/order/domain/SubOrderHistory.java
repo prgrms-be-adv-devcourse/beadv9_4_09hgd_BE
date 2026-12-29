@@ -24,7 +24,7 @@ import lombok.NoArgsConstructor;
 
 /** 하위 주문 상태 변경 이력. */
 @Entity
-@Table(name = "sub_order_history")
+@Table(name = "sub_order_history", schema = "orders")
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

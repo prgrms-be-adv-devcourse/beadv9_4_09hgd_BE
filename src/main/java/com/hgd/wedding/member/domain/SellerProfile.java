@@ -31,6 +31,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "seller_profile",
+	schema = "member",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uk_seller_profile_member_id", columnNames = "member_id"),
 		@UniqueConstraint(name = "uk_seller_profile_business_registration_number", columnNames = "business_registration_number")

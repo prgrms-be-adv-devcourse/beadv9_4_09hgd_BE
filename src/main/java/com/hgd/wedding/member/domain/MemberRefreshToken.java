@@ -26,6 +26,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "member_refresh_token",
+	schema = "member",
 	uniqueConstraints = @UniqueConstraint(name = "uk_member_refresh_token_token_hash", columnNames = "token_hash"),
 	indexes = @Index(name = "idx_member_refresh_token_member_id", columnList = "member_id")
 )

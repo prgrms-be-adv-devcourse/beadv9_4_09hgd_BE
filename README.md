@@ -40,22 +40,24 @@ docker compose --profile app up --build
 
 `com.hgd.wedding` 아래를 도메인별로 나눕니다. 엔티티는 각 도메인의 `domain` 패키지에 있습니다.
 
-| 패키지 | 도메인 |
-| --- | --- |
-| `member` | 회원, 판매자 등록 |
-| `product` | 상품, 리뷰 |
-| `reservation` | 슬롯, 15분 선점, 예약, 일정 변경 |
-| `cart` | 장바구니 |
-| `groupbuy` | 공구, 참여 인원, 마감 판정 |
-| `order` | 주문서, 하위 주문 |
-| `notification` | 알림 |
-| `payment` | 결제, 예치금 |
-| `settlement` | 정산 |
-| `common` | 공통 엔티티와 설정 |
+| 패키지 | 도메인 | DB 스키마 |
+| --- | --- | --- |
+| `member` | 회원, 판매자 등록 | `member` |
+| `product` | 상품, 리뷰 | `product` |
+| `reservation` | 슬롯, 15분 선점, 예약, 일정 변경 | `reservation` |
+| `cart` | 장바구니 | `cart` |
+| `groupbuy` | 공구, 참여 인원, 마감 판정 | `groupbuy` |
+| `order` | 주문서, 하위 주문 | `orders` |
+| `notification` | 알림 | `notification` |
+| `payment` | 결제, 예치금 | `payment` |
+| `settlement` | 정산 | `settlement` |
+| `common` | 공통 엔티티와 설정 | 없음 |
 
+- DB는 하나이고 도메인마다 스키마를 나눕니다. 엔티티의 `@Table`에 `schema`를 꼭 적어 주세요. `order`는 SQL 예약어라 스키마 이름만 `orders`입니다.
 - 다른 도메인은 엔티티 연관관계 없이 ID(`Long`)로만 참조합니다.
 - 생성 시각과 수정 시각은 `BaseEntity`를 상속하면 자동으로 채워집니다.
 - 엔티티를 고치면 로컬 DB에 컬럼이 자동으로 추가됩니다. enum 값을 추가하거나 컬럼의 타입, 이름, 필수 여부를 바꿨다면 `docker compose down -v`로 로컬 DB를 지우고 다시 실행하세요.
+- 스키마는 로컬과 테스트에서 자동으로 만들어집니다. 배포 환경에서는 앱을 실행하기 전에 스키마와 테이블이 있어야 합니다.
 
 ## 프로필
 
