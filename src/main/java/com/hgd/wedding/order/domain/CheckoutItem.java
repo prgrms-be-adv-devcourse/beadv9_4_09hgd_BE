@@ -47,7 +47,7 @@ public class CheckoutItem {
 	@Column(nullable = false)
 	private Long productId;
 
-	private Long groupBuyId;
+	private Long groupbuyId;
 
 	@Column(nullable = false)
 	private Long sellerId;

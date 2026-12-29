@@ -35,7 +35,7 @@ import org.hibernate.annotations.ColumnDefault;
 	indexes = {
 		@Index(name = "idx_participation_order_member_id_status", columnList = "member_id, status"),
 		@Index(name = "idx_participation_order_seller_id_status", columnList = "seller_id, status"),
-		@Index(name = "idx_participation_order_group_buy_id_status", columnList = "group_buy_id, status")
+		@Index(name = "idx_participation_order_groupbuy_id_status", columnList = "groupbuy_id, status")
 	}
 )
 @Getter
@@ -69,7 +69,7 @@ public class ParticipationOrder extends BaseCreatedEntity {
 	@Column(nullable = false)
 	private Long productId;
 
-	private Long groupBuyId;
+	private Long groupbuyId;
 
 	@Column(nullable = false)
 	private Long reservationId;
