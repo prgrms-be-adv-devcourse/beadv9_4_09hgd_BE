@@ -45,7 +45,7 @@ docker compose --profile app up --build
 | `member` | 회원, 판매자 등록 |
 | `product` | 상품, 리뷰 |
 | `groupbuy` | 공구, 슬롯, 예약, 장바구니 |
-| `order` | 주문서, 참여 주문 |
+| `order` | 주문서, 하위 주문 |
 | `notification` | 알림 |
 | `payment` | 결제, 예치금 |
 | `settlement` | 정산 |
