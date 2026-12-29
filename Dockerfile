@@ -16,7 +16,9 @@ COPY --from=build /workspace/extracted/spring-boot-loader/ ./
 COPY --from=build /workspace/extracted/snapshot-dependencies/ ./
 COPY --from=build /workspace/extracted/application/ ./
 USER app
-ENV SPRING_PROFILES_ACTIVE=prod \
+# 시각은 한국 시간 기준으로 저장한다 (ERD 공유 규칙).
+ENV TZ=Asia/Seoul \
+    SPRING_PROFILES_ACTIVE=prod \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"
 EXPOSE 8080
 ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]

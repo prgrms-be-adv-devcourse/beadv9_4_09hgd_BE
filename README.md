@@ -36,6 +36,27 @@ JDK 없이 배포용 이미지로 실행해 볼 때 사용합니다.
 docker compose --profile app up --build
 ```
 
+## 패키지 구조
+
+`com.hgd.wedding` 아래를 도메인별로 나눕니다. 엔티티는 각 도메인의 `domain` 패키지에 있습니다.
+
+| 패키지 | 도메인 |
+| --- | --- |
+| `member` | 회원, 판매자 등록 |
+| `product` | 상품, 리뷰 |
+| `reservation` | 슬롯, 15분 선점, 예약, 일정 변경 |
+| `cart` | 장바구니 |
+| `groupbuy` | 공구, 참여 인원, 마감 판정 |
+| `order` | 주문서, 하위 주문 |
+| `notification` | 알림 |
+| `payment` | 결제, 예치금 |
+| `settlement` | 정산 |
+| `common` | 공통 엔티티와 설정 |
+
+- 다른 도메인은 엔티티 연관관계 없이 ID(`Long`)로만 참조합니다.
+- 생성 시각과 수정 시각은 `BaseEntity`를 상속하면 자동으로 채워집니다.
+- 엔티티를 고치면 로컬 DB에 컬럼이 자동으로 추가됩니다. enum 값을 추가하거나 컬럼의 타입, 이름, 필수 여부를 바꿨다면 `docker compose down -v`로 로컬 DB를 지우고 다시 실행하세요.
+
 ## 프로필
 
 | 프로필 | 용도 | 테이블 관리 |
