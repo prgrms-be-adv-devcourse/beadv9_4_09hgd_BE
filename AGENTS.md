@@ -21,7 +21,7 @@
 
 1. **모듈 경계 (MSA 고려)**
    - 도메인 간 DB FK 금지(ID 컬럼만 참조), 타 도메인 Entity·Repository 직접 참조 및 Cross-schema JOIN 금지. 자동 검사가 생기기 전까지 직접 확인.
-   - 모든 테이블의 소유 도메인은 하나이며, `sub-order`에는 주문 당시 업체명을 스냅샷으로 저장.
+   - 모든 테이블의 소유 도메인은 하나이며, 주문 당시 업체명은 `order_item`과 `sub_order`의 `seller_name_snapshot`에 저장.
 2. **통신 원칙**
    - 즉시 응답이 필요한 조회·검증·15분 슬롯 선점은 대상 도메인의 공개 인터페이스(`Facade`/`Port`)로 동기 호출.
    - 상태 변경 후속 처리는 Spring Event + `@TransactionalEventListener(phase = AFTER_COMMIT)`으로 커밋 후 처리.
