@@ -27,7 +27,7 @@
    - 상태 변경 후속 처리는 Spring Event + `@TransactionalEventListener(phase = AFTER_COMMIT)`으로 커밋 후 처리.
 3. **동시성·원자성·멱등성**
    - 공구 인원 증가, 슬롯 선점, 예치금 차감은 **DB 락**으로 보호.
-   - `POST /api/v1/checkouts`는 `Idempotency-Key` 헤더 필수. 다건 선점 중 **1건이라도 실패하면 전체 롤백** 후 `409 Conflict` (`UNAVAILABLE_ITEMS`) 반환.
+   - `POST /api/v1/orders`는 `Idempotency-Key` 헤더 필수. 다건 선점 중 **1건이라도 실패하면 전체 롤백** 후 `409 Conflict` (`UNAVAILABLE_ITEMS`) 반환.
    - 결제·환불·정산 이벤트 핸들러는 중복 수신에 안전한 멱등성 체크를 포함.
 4. **결제·홀딩·환불 규칙**
    - 주문서 1건당 결제 1건(예치금·카드 금액은 주문 전체 기록). 취소·이용 완료·위약금·정산·`payment_hold`는 `sub-order` 단위 관리.

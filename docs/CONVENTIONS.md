@@ -44,7 +44,7 @@ com.hgd.wedding
 | 주문서 안의 상품 | `order_item` | `checkout_item` |
 | 하위 주문(상품마다 하나) | `sub_order` | `participation_order` |
 
-- `ARCHITECTURE.md`의 `checkout`은 테이블과 엔티티에서 `orders`, `Order`입니다. API 경로를 바꿀지는 아직 정하지 않았으므로 `/api/v1/checkouts`를 씁니다.
+- 주문서 API 경로는 `/api/v1/orders`, 하위 주문은 `/api/v1/sub-orders`입니다. 기획서의 `checkout`, `checkoutId`는 `order`, `orderId`로 읽습니다.
 - enum 이름은 엔티티 이름으로 시작합니다. 상태는 `{엔티티}Status`이고, 그 밖에는 `OrderItemType`처럼 짓습니다. 값은 `UPPER_SNAKE`로 쓰고 취소는 `CANCELED`(L 하나)입니다.
 - JSON 필드는 컬럼 이름의 camelCase입니다. 예: `order_item_id` → `orderItemId`
 - 줄임말을 쓰지 않습니다. 예: `rcrtEndAt` 대신 `recruitEndAt`

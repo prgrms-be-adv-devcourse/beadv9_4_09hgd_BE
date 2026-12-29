@@ -35,7 +35,7 @@
 | `reservation` | **슬롯 재고**(시작~종료 시각, 일반/공구 분리), 15분 선점, 예약 확정·일정 변경 | 백선진 |
 | `cart` | 장바구니(서로 다른 업체 상품 담기, 희망 날짜·시간 선택, 서버 저장) | 백선진 |
 | `groupbuy` | 공구 개설(최소·최대 인원, 1시간 단위 마감 일시), 모집 인원 관리, 마감 판정 | 백선진 |
-| `order` | 주문서(`checkout`), 하위 주문(`sub-order`), 이용 완료·자동 확정, 취소·무산 상태 관리 | 이지호 |
+| `order` | 주문서(`orders`), 하위 주문(`sub-order`), 이용 완료·자동 확정, 취소·무산 상태 관리 | 이지호 |
 | `payment` | 예치금 지갑·충전·내역, 카드 결제/취소(토스페이먼츠), **홀딩(`payment_hold`)**, 환불 순서 처리, 원장 | 권범준 |
 | `settlement` | 매월 20일 수수료 5% 일괄 공제 자동 정산, 정산서·정산 예정 금액, 판매자 PG 정보(별도 테이블) | 이성혁 |
 | `notification` | 사이트 안 알림(공구 확정, 마감 임박, 일정 변경, 심사 결과 등) | 이지호 |
@@ -81,7 +81,7 @@
 - 판매자 본인 상품은 구매할 수 없다.
 
 ### 4.2 주문서 생성 및 슬롯 15분 선점
-- API: `POST /api/v1/checkouts` (**`Idempotency-Key: {uuid}` 헤더 필수**)
+- API: `POST /api/v1/orders` (**`Idempotency-Key: {uuid}` 헤더 필수**)
 - **시간 제약**: 주문서는 **공구 마감 5분 전**까지 생성 가능, 결제는 **마감 시각**까지 가능 (남은 시간이 15분 미만이면 결제 가능 시간을 마감 시각에 맞춘다).
 - **원자적 선점**: 장바구니에서 선택한 상품 중 **하나라도 선점하지 못하면 전체를 롤백**하고, `409 Conflict` (`UNAVAILABLE_ITEMS`)와 상품별 실패 사유(`SLOT_FULL` 등)를 반환한다.
 - 15분 내 결제하지 않으면 스케줄러가 선점을 해제한다.
@@ -164,7 +164,7 @@
 - `reservation`: `POST /api/v1/seller/products/{productId}/slots`, `GET /api/v1/products/{productId}/slots`, `POST /api/v1/members/me/reservations/{id}/schedule-changes`, `PATCH /api/v1/seller/reservations/{id}/schedule`
 - `groupbuy`: `POST /api/v1/seller/groupbuys`, `GET /api/v1/groupbuys/{groupbuyId}`
 - `cart`: `POST /api/v1/cart-items`
-- `order`: `POST /api/v1/checkouts`, `POST /api/v1/checkouts/{checkoutId}/payments`, `POST /api/v1/sub-orders/{id}/cancel`, `POST /api/v1/seller/sub-orders/{id}/usage-complete`, `POST /api/v1/sub-orders/{id}/usage-confirm`
+- `order`: `POST /api/v1/orders`, `POST /api/v1/orders/{orderId}/payments`, `POST /api/v1/sub-orders/{id}/cancel`, `POST /api/v1/seller/sub-orders/{id}/usage-complete`, `POST /api/v1/sub-orders/{id}/usage-confirm`
 - `payment`: `POST /api/v1/wallets/me/charges` (`/confirm`), `GET /api/v1/wallets/me`, `POST /api/v1/wallets/me/withdrawals` (후순위)
 - `settlement`: `GET /api/v1/settlement/expected`, `GET /api/v1/settlement`
 
