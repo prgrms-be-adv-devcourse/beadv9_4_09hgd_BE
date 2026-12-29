@@ -2,6 +2,10 @@ package com.hgd.wedding.order.domain;
 
 public enum SubOrderStatus {
 
+	/** 결제 대기. 주문서를 만들 때의 상태 */
+	PENDING_PAYMENT,
+	/** 결제 실패. 결제가 거절되거나 선점 시간 안에 끝나지 않음 */
+	PAYMENT_FAILED,
 	/** 결제 완료, 공동구매 마감 전 (공동구매 상품만) */
 	RESERVED,
 	/** 공동구매 성사, 또는 일반 상품 결제 완료 */

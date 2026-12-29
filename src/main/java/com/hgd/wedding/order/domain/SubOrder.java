@@ -27,7 +27,7 @@ import lombok.NoArgsConstructor;
 
 import org.hibernate.annotations.ColumnDefault;
 
-/** 하위 주문. */
+/** 하위 주문. 주문 상품마다 하나이며, 결제 전에 주문서와 함께 만든다. */
 @Entity
 @Table(
 	name = "sub_order",
@@ -71,7 +71,7 @@ public class SubOrder extends BaseCreatedEntity {
 
 	private Long groupbuyId;
 
-	@Column(nullable = false)
+	/** 예약 ID. 결제가 끝나 예약이 확정된 뒤 채우므로 그 전에는 NULL. */
 	private Long reservationId;
 
 	@Column(nullable = false, length = 100)

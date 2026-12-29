@@ -17,9 +17,12 @@ import com.hgd.wedding.order.domain.OrderItem;
 import com.hgd.wedding.order.domain.OrderStatus;
 import com.hgd.wedding.order.domain.SubOrder;
 import com.hgd.wedding.order.domain.SubOrderStatus;
+import com.hgd.wedding.payment.domain.Hold;
+import com.hgd.wedding.payment.domain.HoldStatus;
 import com.hgd.wedding.payment.domain.PaymentRequest;
 import com.hgd.wedding.payment.domain.PaymentRequestStatus;
 import com.hgd.wedding.payment.domain.PaymentRequestType;
+import com.hgd.wedding.payment.domain.Wallet;
 
 import jakarta.persistence.EntityManager;
 
@@ -78,7 +81,7 @@ class EntityMappingTests {
 	}
 
 	@Test
-	void 주문_상품을_먼저_저장하고_그_ID로_선점한_뒤_하위_주문을_만든다() {
+	void 결제_전에_주문서와_하위_주문을_저장하고_그_ID로_선점하고_홀딩한다() {
 		Order order = Order.builder()
 			.memberId(1L)
 			.status(OrderStatus.HELD)
@@ -101,26 +104,39 @@ class EntityMappingTests {
 			.build();
 		em.persist(item);
 
-		SlotHold hold = saveSlotHold(slot, item.getId());
-		em.flush();
-
-		assertThat(item.getHoldId()).isNull();
-		assertThat(hold.getOrderItemId()).isEqualTo(item.getId());
-
-		em.persist(SubOrder.builder()
+		SubOrder subOrder = SubOrder.builder()
 			.orderItem(item)
 			.order(order)
 			.itemType(ItemType.NORMAL)
 			.memberId(1L)
 			.sellerId(1L)
 			.productId(1L)
-			.reservationId(1L)
 			.productName("스튜디오 촬영")
 			.amount(1_000_000)
 			.feeRate(5)
 			.slotStartAt(NOW)
-			.status(SubOrderStatus.CONFIRMED)
-			.build());
+			.status(SubOrderStatus.PENDING_PAYMENT)
+			.build();
+		em.persist(subOrder);
+
+		SlotHold slotHold = saveSlotHold(slot, item.getId());
+		Wallet wallet = Wallet.builder().memberId(1L).build();
+		em.persist(wallet);
+		Hold hold = Hold.builder()
+			.wallet(wallet)
+			.orderId(order.getId())
+			.subOrderId(subOrder.getId())
+			.sellerId(1L)
+			.amount(1_000_000)
+			.status(HoldStatus.HELD)
+			.build();
+		em.persist(hold);
+		em.flush();
+
+		assertThat(item.getHoldId()).isNull();
+		assertThat(slotHold.getOrderItemId()).isEqualTo(item.getId());
+		assertThat(subOrder.getReservationId()).isNull();
+		assertThat(hold.getSubOrderId()).isEqualTo(subOrder.getId());
 		assertThat(em.createQuery("select s from SubOrder s join s.order o where o.memberId = 1", SubOrder.class)
 			.getResultList()).hasSize(1);
 		assertThat(em.createQuery("select o from Order o where o.status = :status", Order.class)
