@@ -17,7 +17,7 @@ JDK 25와 Docker만 있으면 됩니다. 앱을 실행하면 `compose.yaml`의 P
 ./gradlew bootRun
 ```
 
-IDE에서는 `GroupbuyApplication`을 실행하면 됩니다. 실행 상태는 http://localhost:8080/actuator/health 에서 확인합니다.
+IDE에서는 `WeddingApplication`을 실행하면 됩니다. 실행 상태는 http://localhost:8080/actuator/health 에서 확인합니다.
 
 앱을 종료해도 DB 컨테이너는 계속 실행됩니다.
 
@@ -46,7 +46,7 @@ docker compose --profile app up --build
 ## 배포용 이미지
 
 ```bash
-docker build -t groupbuy .
+docker build -t wedding .
 ```
 
 컨테이너에는 `DB_HOST`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` 환경 변수가 필요합니다. `DB_PORT`는 기본값이 5432입니다. 로드 밸런서의 헬스 체크 경로는 `/actuator/health/readiness`입니다.

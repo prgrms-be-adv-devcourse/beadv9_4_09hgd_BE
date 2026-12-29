@@ -1,12 +1,12 @@
-name: groupbuy
+name: wedding
 
 services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: ${DB_NAME:-groupbuy}
-      POSTGRES_USER: ${DB_USERNAME:-groupbuy}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-groupbuy}
+      POSTGRES_DB: ${DB_NAME:-wedding}
+      POSTGRES_USER: ${DB_USERNAME:-wedding}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-wedding}
       TZ: Asia/Seoul
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
@@ -28,9 +28,9 @@ services:
       SPRING_PROFILES_ACTIVE: local
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_NAME: ${DB_NAME:-groupbuy}
-      DB_USERNAME: ${DB_USERNAME:-groupbuy}
-      DB_PASSWORD: ${DB_PASSWORD:-groupbuy}
+      DB_NAME: ${DB_NAME:-wedding}
+      DB_USERNAME: ${DB_USERNAME:-wedding}
+      DB_PASSWORD: ${DB_PASSWORD:-wedding}
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:
