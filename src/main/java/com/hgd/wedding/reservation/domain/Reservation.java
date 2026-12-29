@@ -1,4 +1,4 @@
-package com.hgd.wedding.groupbuy.domain;
+package com.hgd.wedding.reservation.domain;
 
 import com.hgd.wedding.common.domain.BaseEntity;
 
@@ -56,9 +56,7 @@ public class Reservation extends BaseEntity {
 	@JoinColumn(name = "slot_hold_id", nullable = false)
 	private SlotHold slotHold;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "groupbuy_id")
-	private Groupbuy groupbuy;
+	private Long groupbuyId;
 
 	@Column(nullable = false)
 	private Long memberId;

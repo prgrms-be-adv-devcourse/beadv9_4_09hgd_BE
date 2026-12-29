@@ -1,4 +1,4 @@
-package com.hgd.wedding.groupbuy.domain;
+package com.hgd.wedding.reservation.domain;
 
 public enum SlotStatus {
 

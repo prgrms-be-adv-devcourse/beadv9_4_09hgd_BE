@@ -3,12 +3,6 @@ package com.hgd.wedding;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.hgd.wedding.groupbuy.domain.Reservation;
-import com.hgd.wedding.groupbuy.domain.ReservationStatus;
-import com.hgd.wedding.groupbuy.domain.Slot;
-import com.hgd.wedding.groupbuy.domain.SlotHold;
-import com.hgd.wedding.groupbuy.domain.SlotHoldStatus;
-import com.hgd.wedding.groupbuy.domain.SlotStatus;
 import com.hgd.wedding.member.domain.Member;
 import com.hgd.wedding.member.domain.MemberRole;
 import com.hgd.wedding.order.domain.ItemType;
@@ -23,6 +17,12 @@ import com.hgd.wedding.payment.domain.PaymentRequest;
 import com.hgd.wedding.payment.domain.PaymentRequestStatus;
 import com.hgd.wedding.payment.domain.PaymentRequestType;
 import com.hgd.wedding.payment.domain.Wallet;
+import com.hgd.wedding.reservation.domain.Reservation;
+import com.hgd.wedding.reservation.domain.ReservationStatus;
+import com.hgd.wedding.reservation.domain.Slot;
+import com.hgd.wedding.reservation.domain.SlotHold;
+import com.hgd.wedding.reservation.domain.SlotHoldStatus;
+import com.hgd.wedding.reservation.domain.SlotStatus;
 
 import jakarta.persistence.EntityManager;
 

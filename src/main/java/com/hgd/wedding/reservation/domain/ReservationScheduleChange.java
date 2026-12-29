@@ -1,4 +1,4 @@
-package com.hgd.wedding.groupbuy.domain;
+package com.hgd.wedding.reservation.domain;
 
 import com.hgd.wedding.common.domain.BaseEntity;
 
