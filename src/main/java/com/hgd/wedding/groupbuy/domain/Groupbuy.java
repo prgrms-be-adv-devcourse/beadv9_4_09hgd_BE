@@ -1,0 +1,88 @@
+package com.hgd.wedding.groupbuy.domain;
+
+import com.hgd.wedding.common.domain.BaseEntity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import org.hibernate.annotations.ColumnDefault;
+
+/** 공동구매. */
+@Entity
+@Table(
+	name = "groupbuy",
+	indexes = {
+		@Index(name = "idx_groupbuy_status_close_at", columnList = "status, close_at"),
+		@Index(name = "idx_groupbuy_product_id_status", columnList = "product_id, status"),
+		@Index(name = "idx_groupbuy_seller_id_status", columnList = "seller_id, status")
+	}
+)
+@Getter
+@Builder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+public class Groupbuy extends BaseEntity {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	@Column(nullable = false)
+	private Long productId;
+
+	@Column(nullable = false)
+	private Long sellerId;
+
+	@Column(nullable = false)
+	private long groupbuyPriceAmount;
+
+	@Builder.Default
+	@ColumnDefault("6")
+	@Column(nullable = false)
+	private int minTeamCount = 6;
+
+	@Builder.Default
+	@ColumnDefault("10")
+	@Column(nullable = false)
+	private int maxTeamCount = 10;
+
+	@Builder.Default
+	@ColumnDefault("0")
+	@Column(nullable = false)
+	private int joinedCount = 0;
+
+	@Column(nullable = false)
+	private LocalDateTime openAt;
+
+	@Column(nullable = false)
+	private LocalDateTime closeAt;
+
+	@Column(nullable = false)
+	private LocalDate useStartDate;
+
+	@Column(nullable = false)
+	private LocalDate useEndDate;
+
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 30)
+	private GroupbuyStatus status;
+
+	private LocalDateTime closedAt;
+
+}
