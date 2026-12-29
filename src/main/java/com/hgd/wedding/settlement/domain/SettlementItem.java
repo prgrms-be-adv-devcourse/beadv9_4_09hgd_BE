@@ -27,7 +27,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "settlement_item",
-	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_item_order_item_id", columnNames = "order_item_id"),
+	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_item_sub_order_id", columnNames = "sub_order_id"),
 	indexes = {
 		@Index(name = "idx_settlement_item_settlement_id_usage_confirmed_at_snapshot", columnList = "settlement_id, usage_confirmed_at_snapshot"),
 		@Index(name = "idx_settlement_item_seller_id_settlement_id", columnList = "seller_id, settlement_id")
@@ -48,7 +48,7 @@ public class SettlementItem extends BaseEntity {
 	private Settlement settlement;
 
 	@Column(nullable = false)
-	private Long orderItemId;
+	private Long subOrderId;
 
 	@Column(nullable = false)
 	private Long sellerId;
