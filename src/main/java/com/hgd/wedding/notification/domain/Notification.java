@@ -1,6 +1,6 @@
 package com.hgd.wedding.notification.domain;
 
-import com.hgd.wedding.common.domain.BaseCreatedEntity;
+import com.hgd.wedding.common.domain.BaseEntity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -34,7 +34,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class Notification extends BaseCreatedEntity {
+public class Notification extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -57,9 +57,9 @@ public class Notification extends BaseCreatedEntity {
 	private String content;
 
 	@Column(length = 30)
-	private String refType;
+	private String referenceType;
 
-	private Long refId;
+	private Long referenceId;
 
 	@Builder.Default
 	@ColumnDefault("false")

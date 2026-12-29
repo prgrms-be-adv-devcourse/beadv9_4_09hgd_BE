@@ -1,6 +1,6 @@
 package com.hgd.wedding.payment.domain;
 
-import com.hgd.wedding.common.domain.BaseCreatedEntity;
+import com.hgd.wedding.common.domain.BaseEntity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,7 +31,7 @@ import org.hibernate.type.SqlTypes;
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class PaymentRequest extends BaseCreatedEntity {
+public class PaymentRequest extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,14 +41,14 @@ public class PaymentRequest extends BaseCreatedEntity {
 	private String idempotencyKey;
 
 	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 20)
+	@Column(nullable = false, length = 30)
 	private PaymentRequestType type;
 
 	@Column(nullable = false, length = 64)
 	private String requestHash;
 
 	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 20)
+	@Column(nullable = false, length = 30)
 	private PaymentRequestStatus status;
 
 	@JdbcTypeCode(SqlTypes.JSON)

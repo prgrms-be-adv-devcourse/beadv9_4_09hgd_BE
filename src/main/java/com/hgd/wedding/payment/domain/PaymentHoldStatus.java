@@ -1,6 +1,6 @@
 package com.hgd.wedding.payment.domain;
 
-public enum HoldStatus {
+public enum PaymentHoldStatus {
 
 	HELD,
 	CAPTURED,

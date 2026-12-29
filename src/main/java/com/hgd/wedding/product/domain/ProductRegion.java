@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 @Table(
 	name = "product_region",
 	uniqueConstraints = @UniqueConstraint(name = "uk_product_region_sigungu_code", columnNames = "sigungu_code"),
-	indexes = @Index(name = "idx_product_region_sido_sigungu", columnList = "sido_code, sigungu_code")
+	indexes = @Index(name = "idx_product_region_sido_code_sigungu_code", columnList = "sido_code, sigungu_code")
 )
 @Getter
 @Builder
@@ -37,13 +37,13 @@ public class ProductRegion extends BaseEntity {
 	@Column(nullable = false, length = 2)
 	private String sidoCode;
 
-	@Column(nullable = false, length = 20)
+	@Column(nullable = false, length = 100)
 	private String sidoName;
 
 	@Column(nullable = false, length = 5)
 	private String sigunguCode;
 
-	@Column(nullable = false, length = 50)
+	@Column(nullable = false, length = 100)
 	private String sigunguName;
 
 }

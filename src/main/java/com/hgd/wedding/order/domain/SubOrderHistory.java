@@ -1,5 +1,7 @@
 package com.hgd.wedding.order.domain;
 
+import com.hgd.wedding.common.domain.BaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -27,7 +29,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class SubOrderHistory {
+public class SubOrderHistory extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -49,7 +51,7 @@ public class SubOrderHistory {
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
-	private ChangedBy changedBy;
+	private SubOrderHistoryChangedBy changedBy;
 
 	@Column(nullable = false)
 	private LocalDateTime changedAt;

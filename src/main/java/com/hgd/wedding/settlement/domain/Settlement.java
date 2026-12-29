@@ -23,7 +23,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "settlement",
-	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_seller_date", columnNames = {"seller_id", "settlement_date"})
+	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_seller_id_settlement_date", columnNames = {"seller_id", "settlement_date"})
 )
 @Getter
 @Builder

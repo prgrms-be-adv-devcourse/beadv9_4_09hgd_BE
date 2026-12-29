@@ -1,5 +1,7 @@
 package com.hgd.wedding.order.domain;
 
+import com.hgd.wedding.common.domain.BaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -12,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import lombok.AccessLevel;
@@ -27,7 +30,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class OrderItem {
+public class OrderItem extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -42,7 +45,7 @@ public class OrderItem {
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
-	private ItemType itemType;
+	private OrderItemType itemType;
 
 	@Column(nullable = false)
 	private Long productId;
@@ -53,21 +56,21 @@ public class OrderItem {
 	private Long sellerId;
 
 	@Column(nullable = false, length = 100)
-	private String productName;
+	private String productNameSnapshot;
 
 	@Column(nullable = false)
-	private long price;
+	private long priceAmountSnapshot;
 
-	@Column(nullable = false)
-	private int feeRate;
+	@Column(nullable = false, precision = 5, scale = 2)
+	private BigDecimal feeRateSnapshot;
 
 	@Column(nullable = false)
 	private Long slotId;
 
 	@Column(nullable = false)
-	private LocalDateTime slotStartAt;
+	private LocalDateTime slotStartAtSnapshot;
 
 	/** 슬롯 선점 ID. 주문서를 먼저 저장하고 선점한 뒤 채우므로 그 전에는 NULL. */
-	private Long holdId;
+	private Long slotHoldId;
 
 }

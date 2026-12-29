@@ -25,8 +25,8 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "review_image",
-	uniqueConstraints = @UniqueConstraint(name = "uk_review_image_file", columnNames = "product_image_file_id"),
-	indexes = @Index(name = "idx_review_image_review_sort", columnList = "review_id, sort_order")
+	uniqueConstraints = @UniqueConstraint(name = "uk_review_image_product_image_file_id", columnNames = "product_image_file_id"),
+	indexes = @Index(name = "idx_review_image_review_id_sort_order", columnList = "review_id, sort_order")
 )
 @Getter
 @Builder

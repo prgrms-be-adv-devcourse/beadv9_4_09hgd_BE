@@ -1,6 +1,6 @@
 package com.hgd.wedding.order.domain;
 
-import com.hgd.wedding.common.domain.BaseCreatedEntity;
+import com.hgd.wedding.common.domain.BaseEntity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -30,7 +30,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class Order extends BaseCreatedEntity {
+public class Order extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

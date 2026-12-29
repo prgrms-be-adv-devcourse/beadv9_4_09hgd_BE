@@ -1,6 +1,6 @@
 package com.hgd.wedding.payment.domain;
 
-public enum WithdrawalMethod {
+public enum PaymentWithdrawalMethod {
 
 	CARD_CANCEL,
 	BANK_TRANSFER

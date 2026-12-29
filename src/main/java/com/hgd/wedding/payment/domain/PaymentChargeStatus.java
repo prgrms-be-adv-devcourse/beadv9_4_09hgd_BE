@@ -1,6 +1,6 @@
 package com.hgd.wedding.payment.domain;
 
-public enum ChargeStatus {
+public enum PaymentChargeStatus {
 
 	READY,
 	APPROVED,

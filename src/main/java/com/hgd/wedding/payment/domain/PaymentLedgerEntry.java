@@ -1,6 +1,6 @@
 package com.hgd.wedding.payment.domain;
 
-import com.hgd.wedding.common.domain.BaseCreatedEntity;
+import com.hgd.wedding.common.domain.BaseEntity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -24,20 +24,20 @@ import lombok.NoArgsConstructor;
 /** 원장. */
 @Entity
 @Table(
-	name = "ledger_entry",
+	name = "payment_ledger_entry",
 	indexes = {
-		@Index(name = "idx_ledger_wallet_created", columnList = "wallet_id, created_at"),
-		@Index(name = "idx_ledger_request", columnList = "request_id"),
-		@Index(name = "idx_ledger_hold", columnList = "hold_id"),
-		@Index(name = "idx_ledger_charge", columnList = "charge_id"),
-		@Index(name = "idx_ledger_withdrawal", columnList = "withdrawal_id")
+		@Index(name = "idx_payment_ledger_entry_wallet_id_created_at", columnList = "wallet_id, created_at"),
+		@Index(name = "idx_payment_ledger_entry_payment_request_id", columnList = "payment_request_id"),
+		@Index(name = "idx_payment_ledger_entry_payment_hold_id", columnList = "payment_hold_id"),
+		@Index(name = "idx_payment_ledger_entry_payment_charge_id", columnList = "payment_charge_id"),
+		@Index(name = "idx_payment_ledger_entry_payment_withdrawal_id", columnList = "payment_withdrawal_id")
 	}
 )
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class LedgerEntry extends BaseCreatedEntity {
+public class PaymentLedgerEntry extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,34 +48,34 @@ public class LedgerEntry extends BaseCreatedEntity {
 	private Wallet wallet;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "request_id", nullable = false)
-	private PaymentRequest request;
+	@JoinColumn(name = "payment_request_id", nullable = false)
+	private PaymentRequest paymentRequest;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "hold_id")
-	private Hold hold;
+	@JoinColumn(name = "payment_hold_id")
+	private PaymentHold paymentHold;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "charge_id")
-	private Charge charge;
+	@JoinColumn(name = "payment_charge_id")
+	private PaymentCharge paymentCharge;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "withdrawal_id")
-	private Withdrawal withdrawal;
+	@JoinColumn(name = "payment_withdrawal_id")
+	private PaymentWithdrawal paymentWithdrawal;
 
 	private Long subOrderId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 20)
-	private LedgerEntryType type;
+	@Column(nullable = false, length = 30)
+	private PaymentLedgerEntryType type;
 
 	@Column(nullable = false)
 	private long amount;
 
 	@Column(nullable = false)
-	private long availableAfter;
+	private long availableAfterAmount;
 
 	@Column(nullable = false)
-	private long heldAfter;
+	private long heldAfterAmount;
 
 }

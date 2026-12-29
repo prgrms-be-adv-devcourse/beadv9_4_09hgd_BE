@@ -27,10 +27,10 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "settlement_item",
-	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_item_order_item", columnNames = "order_item_id"),
+	uniqueConstraints = @UniqueConstraint(name = "uk_settlement_item_order_item_id", columnNames = "order_item_id"),
 	indexes = {
-		@Index(name = "idx_settlement_item_settlement_usage_confirmed", columnList = "settlement_id, usage_confirmed_at_snapshot"),
-		@Index(name = "idx_settlement_item_seller_settlement", columnList = "seller_id, settlement_id")
+		@Index(name = "idx_settlement_item_settlement_id_usage_confirmed_at_snapshot", columnList = "settlement_id, usage_confirmed_at_snapshot"),
+		@Index(name = "idx_settlement_item_seller_id_settlement_id", columnList = "seller_id, settlement_id")
 	}
 )
 @Getter

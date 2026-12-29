@@ -26,8 +26,8 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "product_filter_option",
-	uniqueConstraints = @UniqueConstraint(name = "uk_product_filter_option_category_code", columnNames = {"category", "option_code"}),
-	indexes = @Index(name = "idx_product_filter_option_group_sort", columnList = "product_filter_group_id, sort_order")
+	uniqueConstraints = @UniqueConstraint(name = "uk_product_filter_option_category_option_code", columnNames = {"category", "option_code"}),
+	indexes = @Index(name = "idx_product_filter_option_product_filter_group_id_sort_order", columnList = "product_filter_group_id, sort_order")
 )
 @Getter
 @Builder

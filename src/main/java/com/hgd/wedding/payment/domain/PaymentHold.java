@@ -16,8 +16,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
-import java.time.LocalDateTime;
-
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,22 +24,22 @@ import lombok.NoArgsConstructor;
 
 import org.hibernate.annotations.ColumnDefault;
 
-/** 충전·카드 결제. */
+/** 홀드. */
 @Entity
 @Table(
-	name = "charge",
-	uniqueConstraints = @UniqueConstraint(name = "uk_charge_pg_order_id", columnNames = "pg_order_id"),
+	name = "payment_hold",
+	uniqueConstraints = @UniqueConstraint(name = "uk_payment_hold_sub_order_id_installment_number", columnNames = {"sub_order_id", "installment_number"}),
 	indexes = {
-		@Index(name = "idx_charge_wallet", columnList = "wallet_id"),
-		@Index(name = "idx_charge_order", columnList = "order_id"),
-		@Index(name = "idx_charge_status_created", columnList = "status, created_at")
+		@Index(name = "idx_payment_hold_wallet_id_status", columnList = "wallet_id, status"),
+		@Index(name = "idx_payment_hold_order_id", columnList = "order_id"),
+		@Index(name = "idx_payment_hold_seller_id", columnList = "seller_id")
 	}
 )
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class Charge extends BaseEntity {
+public class PaymentHold extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -51,13 +49,19 @@ public class Charge extends BaseEntity {
 	@JoinColumn(name = "wallet_id", nullable = false)
 	private Wallet wallet;
 
+	@Column(nullable = false)
 	private Long orderId;
 
-	@Column(nullable = false, length = 64)
-	private String pgOrderId;
+	@Column(nullable = false)
+	private Long subOrderId;
 
-	@Column(length = 512)
-	private String pgPaymentKey;
+	@Column(nullable = false)
+	private Long sellerId;
+
+	@Builder.Default
+	@ColumnDefault("1")
+	@Column(nullable = false)
+	private int installmentNumber = 1;
 
 	@Column(nullable = false)
 	private long amount;
@@ -65,17 +69,20 @@ public class Charge extends BaseEntity {
 	@Builder.Default
 	@ColumnDefault("0")
 	@Column(nullable = false)
-	private long withdrawnAmount = 0;
+	private long capturedAmount = 0;
 
 	@Builder.Default
+	@ColumnDefault("0")
+	@Column(nullable = false)
+	private long penaltyAmount = 0;
+
+	@Builder.Default
+	@ColumnDefault("0")
+	@Column(nullable = false)
+	private long refundedAmount = 0;
+
 	@Enumerated(EnumType.STRING)
-	@ColumnDefault("'READY'")
-	@Column(nullable = false, length = 20)
-	private ChargeStatus status = ChargeStatus.READY;
-
-	@Column(length = 100)
-	private String failureCode;
-
-	private LocalDateTime approvedAt;
+	@Column(nullable = false, length = 30)
+	private PaymentHoldStatus status;
 
 }

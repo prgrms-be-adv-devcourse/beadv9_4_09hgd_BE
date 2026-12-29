@@ -1,6 +1,6 @@
 package com.hgd.wedding.notification.domain;
 
-public enum DeliveryChannel {
+public enum NotificationDeliveryChannel {
 
 	PUSH,
 	IN_APP

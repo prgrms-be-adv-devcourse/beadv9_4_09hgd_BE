@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "product_filter_selection",
-	uniqueConstraints = @UniqueConstraint(name = "uk_product_filter_selection_product_option", columnNames = {"product_id", "product_filter_option_id"})
+	uniqueConstraints = @UniqueConstraint(name = "uk_product_filter_selection_product_id_product_filter_option_id", columnNames = {"product_id", "product_filter_option_id"})
 )
 @Getter
 @Builder

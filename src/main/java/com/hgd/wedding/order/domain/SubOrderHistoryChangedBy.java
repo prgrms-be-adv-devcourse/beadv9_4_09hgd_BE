@@ -1,8 +1,8 @@
 package com.hgd.wedding.order.domain;
 
-public enum ChangedBy {
+public enum SubOrderHistoryChangedBy {
 
-	USER,
+	MEMBER,
 	SELLER,
 	SYSTEM
 
