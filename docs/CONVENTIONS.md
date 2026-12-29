@@ -64,6 +64,7 @@ com.hgd.wedding
 @Entity
 @Table(
 	name = "orders",
+	schema = "orders",
 	indexes = @Index(name = "idx_orders_member_id_status", columnList = "member_id, status")
 )
 @Getter
@@ -73,6 +74,7 @@ com.hgd.wedding
 public class Order extends BaseEntity {
 ```
 
+- `@Table`에 도메인의 `schema`를 적습니다. 스키마 이름은 도메인 패키지 이름과 같고, `order`만 SQL 예약어라 `orders`입니다. 네이티브 SQL에서는 `payment.payment_hold`처럼 스키마까지 적습니다.
 - 롬복 애너테이션은 위 네 개를 씁니다. `@Setter`와 `@Data`는 쓰지 않고, 상태는 `cancel()`처럼 뜻이 드러나는 메서드로 바꿉니다.
 - 모든 엔티티는 `BaseEntity`를 상속해 `created_at`, `updated_at`을 채웁니다. 추가만 하는 이력, 원장, 이벤트 기록도 같습니다.
 - 연관관계는 같은 도메인 안에서만 걸고 `fetch = FetchType.LAZY`를 적습니다. 다른 도메인은 `Long` ID로만 참조합니다.
@@ -145,7 +147,7 @@ Fix: 선점 전에도 주문서 항목을 저장할 수 있게 변경
   - **변경 내용**: 도메인별 변경, 락 범위, 이벤트 발행·수신
   - **확인한 내용**: 실행한 명령과 결과, 직접 확인한 동작
   - **정해야 할 것**: 리뷰어나 팀의 결정이 필요한 내용
-- 올리기 전에 `./gradlew check`를 통과시킵니다. 지금은 테스트만 실행하고 모듈 경계 검사는 아직 없으므로, 다른 도메인의 엔티티나 리포지토리를 import하지 않았는지 직접 확인합니다.
+- 올리기 전에 `./gradlew check`를 통과시킵니다. 지금은 테스트만 실행하고 모듈 경계 검사와 GitHub Actions는 추가할 예정이므로, 다른 도메인의 엔티티나 리포지토리를 import하지 않았는지 직접 확인합니다.
 - 다른 도메인의 코드를 고치거나 다른 도메인이 참조하는 테이블·컬럼, 이벤트, `Port`를 바꾸면 그 담당자를 리뷰어로 지정합니다.
 - 팀원 1명 이상의 승인을 받고, 작성자가 머지 커밋(Create a merge commit)으로 머지합니다. **(제안)**
 - `.env`, 키, 비밀번호는 커밋하지 않습니다. 새 환경 변수는 `.env.example`과 README에 추가합니다.

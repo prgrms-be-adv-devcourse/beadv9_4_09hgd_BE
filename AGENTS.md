@@ -1,7 +1,7 @@
 # AGENTS.md — 공구하객단 BE (`beadv9_4_09hgd_BE`)
 
 스드메(스튜디오·드레스·메이크업) 공동구매 웨딩 커머스 **세미 프로젝트** 백엔드 저장소입니다.  
-단일 서버 내 **9개 도메인 모듈러 모놀리스**(Java / Spring Boot / PostgreSQL 도메인별 스키마 분리)로 구성됩니다.
+단일 서버 내 **9개 도메인 모듈러 모놀리스**(Java / Spring Boot / Gradle 프로젝트 하나에 도메인별 패키지 / PostgreSQL DB 하나에 도메인별 스키마)로 구성됩니다.
 
 - **상세 아키텍처·비즈니스 규칙**: 작업 전 반드시 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)에서 담당 도메인, 이벤트 흐름, API 포맷, 보안 규칙을 확인하세요.
 - **코드 컨벤션, 커밋·PR 규칙**: 코드를 쓰거나 커밋·PR을 만들기 전에 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)를 확인하세요.
@@ -12,7 +12,7 @@
 
 ```bash
 ./gradlew test          # 전체 단위·통합 테스트
-./gradlew check         # 테스트 + 모듈 경계 규칙 검사 (CI 동일 기준)
+./gradlew check         # 지금은 테스트만 실행 (모듈 경계 규칙 검사와 CI는 추가 예정)
 ```
 
 ---
@@ -20,7 +20,7 @@
 ## 2. 절대 위반 금지 규칙
 
 1. **모듈 경계 (MSA 고려)**
-   - 도메인 간 DB FK 금지(ID 컬럼만 참조), 타 도메인 Entity·Repository 직접 참조 및 Cross-schema JOIN 금지.
+   - 도메인 간 DB FK 금지(ID 컬럼만 참조), 타 도메인 Entity·Repository 직접 참조 및 Cross-schema JOIN 금지. 자동 검사가 생기기 전까지 직접 확인.
    - 모든 테이블의 소유 도메인은 하나이며, `sub-order`에는 주문 당시 업체명을 스냅샷으로 저장.
 2. **통신 원칙**
    - 즉시 응답이 필요한 조회·검증·15분 슬롯 선점은 대상 도메인의 공개 인터페이스(`Facade`/`Port`)로 동기 호출.
