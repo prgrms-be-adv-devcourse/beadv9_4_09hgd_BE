@@ -1,15 +1,15 @@
 package com.hgd.wedding.order.domain;
 
+import com.hgd.wedding.common.domain.BaseCreatedEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
@@ -20,38 +20,35 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/** 참여 주문 상태 변경 이력. */
+/** 주문서. */
 @Entity
-@Table(name = "order_history")
+@Table(
+	name = "orders",
+	indexes = @Index(name = "idx_orders_member_id_status", columnList = "member_id, status")
+)
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class OrderHistory {
+public class Order extends BaseCreatedEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "participation_order_id", nullable = false)
-	private ParticipationOrder participationOrder;
-
-	@Enumerated(EnumType.STRING)
-	@Column(length = 30)
-	private ParticipationOrderStatus fromStatus;
+	@Column(nullable = false)
+	private Long memberId;
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
-	private ParticipationOrderStatus toStatus;
-
-	private String reason;
-
-	@Enumerated(EnumType.STRING)
-	@Column(nullable = false, length = 30)
-	private ChangedBy changedBy;
+	private OrderStatus status;
 
 	@Column(nullable = false)
-	private LocalDateTime changedAt;
+	private long totalAmount;
+
+	@Column(nullable = false)
+	private LocalDateTime expiresAt;
+
+	private LocalDateTime paidAt;
 
 }

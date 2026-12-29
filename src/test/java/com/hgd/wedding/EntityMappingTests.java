@@ -11,10 +11,12 @@ import com.hgd.wedding.groupbuy.domain.SlotHoldStatus;
 import com.hgd.wedding.groupbuy.domain.SlotStatus;
 import com.hgd.wedding.member.domain.Member;
 import com.hgd.wedding.member.domain.MemberRole;
-import com.hgd.wedding.order.domain.Checkout;
-import com.hgd.wedding.order.domain.CheckoutItem;
-import com.hgd.wedding.order.domain.CheckoutStatus;
 import com.hgd.wedding.order.domain.ItemType;
+import com.hgd.wedding.order.domain.Order;
+import com.hgd.wedding.order.domain.OrderItem;
+import com.hgd.wedding.order.domain.OrderStatus;
+import com.hgd.wedding.order.domain.SubOrder;
+import com.hgd.wedding.order.domain.SubOrderStatus;
 import com.hgd.wedding.payment.domain.PaymentRequest;
 import com.hgd.wedding.payment.domain.PaymentRequestStatus;
 import com.hgd.wedding.payment.domain.PaymentRequestType;
@@ -76,17 +78,17 @@ class EntityMappingTests {
 	}
 
 	@Test
-	void 주문서_항목을_먼저_저장하고_그_ID로_선점한다() {
-		Checkout checkout = Checkout.builder()
+	void 주문_상품을_먼저_저장하고_그_ID로_선점한_뒤_하위_주문을_만든다() {
+		Order order = Order.builder()
 			.memberId(1L)
-			.status(CheckoutStatus.HELD)
+			.status(OrderStatus.HELD)
 			.totalAmount(1_000_000)
 			.expiresAt(NOW.plusMinutes(15))
 			.build();
-		em.persist(checkout);
+		em.persist(order);
 		Slot slot = saveSlot();
-		CheckoutItem item = CheckoutItem.builder()
-			.checkout(checkout)
+		OrderItem item = OrderItem.builder()
+			.order(order)
 			.cartItemId(1L)
 			.itemType(ItemType.NORMAL)
 			.productId(1L)
@@ -104,6 +106,26 @@ class EntityMappingTests {
 
 		assertThat(item.getHoldId()).isNull();
 		assertThat(hold.getOrderItemId()).isEqualTo(item.getId());
+
+		em.persist(SubOrder.builder()
+			.orderItem(item)
+			.order(order)
+			.itemType(ItemType.NORMAL)
+			.memberId(1L)
+			.sellerId(1L)
+			.productId(1L)
+			.reservationId(1L)
+			.productName("스튜디오 촬영")
+			.amount(1_000_000)
+			.feeRate(5)
+			.slotStartAt(NOW)
+			.status(SubOrderStatus.CONFIRMED)
+			.build());
+		assertThat(em.createQuery("select s from SubOrder s join s.order o where o.memberId = 1", SubOrder.class)
+			.getResultList()).hasSize(1);
+		assertThat(em.createQuery("select o from Order o where o.status = :status", Order.class)
+			.setParameter("status", OrderStatus.HELD)
+			.getResultList()).containsExactly(order);
 	}
 
 	@Test

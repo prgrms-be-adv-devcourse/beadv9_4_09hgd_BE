@@ -1,6 +1,6 @@
 package com.hgd.wedding.order.domain;
 
-public enum ParticipationOrderStatus {
+public enum SubOrderStatus {
 
 	/** 결제 완료, 공동구매 마감 전 (공동구매 상품만) */
 	RESERVED,

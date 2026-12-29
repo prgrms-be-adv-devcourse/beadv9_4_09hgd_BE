@@ -47,7 +47,6 @@ public class SettlementItem extends BaseEntity {
 	@JoinColumn(name = "settlement_id")
 	private Settlement settlement;
 
-	/** 주문 도메인의 checkout_item ID. */
 	@Column(nullable = false)
 	private Long orderItemId;
 

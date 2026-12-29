@@ -52,7 +52,6 @@ public class GroupbuyParticipation extends BaseEntity {
 	@Column(nullable = false)
 	private Long memberId;
 
-	/** 주문 도메인의 checkout_item ID. */
 	@Column(nullable = false)
 	private Long orderItemId;
 

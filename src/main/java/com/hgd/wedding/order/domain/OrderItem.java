@@ -22,20 +22,20 @@ import lombok.NoArgsConstructor;
 
 /** 주문서 안의 상품 하나. */
 @Entity
-@Table(name = "checkout_item")
+@Table(name = "order_item")
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class CheckoutItem {
+public class OrderItem {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "checkout_id", nullable = false)
-	private Checkout checkout;
+	@JoinColumn(name = "order_id", nullable = false)
+	private Order order;
 
 	@Column(nullable = false)
 	private Long cartItemId;

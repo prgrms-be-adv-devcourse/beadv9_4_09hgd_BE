@@ -1,6 +1,6 @@
 package com.hgd.wedding.order.domain;
 
-public enum CheckoutStatus {
+public enum OrderStatus {
 
 	/** 선점 중, 결제 대기 */
 	HELD,

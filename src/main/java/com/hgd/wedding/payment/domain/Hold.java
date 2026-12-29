@@ -32,7 +32,7 @@ import org.hibernate.annotations.ColumnDefault;
 	indexes = {
 		@Index(name = "idx_hold_wallet_status", columnList = "wallet_id, status"),
 		@Index(name = "idx_hold_order", columnList = "order_id"),
-		@Index(name = "idx_hold_vendor", columnList = "vendor_id")
+		@Index(name = "idx_hold_seller", columnList = "seller_id")
 	}
 )
 @Getter
@@ -56,7 +56,7 @@ public class Hold extends BaseEntity {
 	private Long subOrderId;
 
 	@Column(nullable = false)
-	private Long vendorId;
+	private Long sellerId;
 
 	@Builder.Default
 	@ColumnDefault("1")

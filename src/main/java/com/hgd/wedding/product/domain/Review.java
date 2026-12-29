@@ -48,7 +48,6 @@ public class Review extends BaseEntity {
 	@JoinColumn(name = "product_id", nullable = false)
 	private Product product;
 
-	/** 주문 도메인의 checkout_item ID. */
 	@Column(nullable = false)
 	private Long orderItemId;
 

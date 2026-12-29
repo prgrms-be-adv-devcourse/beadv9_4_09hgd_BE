@@ -27,34 +27,34 @@ import lombok.NoArgsConstructor;
 
 import org.hibernate.annotations.ColumnDefault;
 
-/** 참여 주문. */
+/** 하위 주문. */
 @Entity
 @Table(
-	name = "participation_order",
-	uniqueConstraints = @UniqueConstraint(name = "uk_participation_order_checkout_item_id", columnNames = "checkout_item_id"),
+	name = "sub_order",
+	uniqueConstraints = @UniqueConstraint(name = "uk_sub_order_order_item_id", columnNames = "order_item_id"),
 	indexes = {
-		@Index(name = "idx_participation_order_member_id_status", columnList = "member_id, status"),
-		@Index(name = "idx_participation_order_seller_id_status", columnList = "seller_id, status"),
-		@Index(name = "idx_participation_order_groupbuy_id_status", columnList = "groupbuy_id, status")
+		@Index(name = "idx_sub_order_member_id_status", columnList = "member_id, status"),
+		@Index(name = "idx_sub_order_seller_id_status", columnList = "seller_id, status"),
+		@Index(name = "idx_sub_order_groupbuy_id_status", columnList = "groupbuy_id, status")
 	}
 )
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class ParticipationOrder extends BaseCreatedEntity {
+public class SubOrder extends BaseCreatedEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
 	@OneToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "checkout_item_id", nullable = false)
-	private CheckoutItem checkoutItem;
+	@JoinColumn(name = "order_item_id", nullable = false)
+	private OrderItem orderItem;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "checkout_id", nullable = false)
-	private Checkout checkout;
+	@JoinColumn(name = "order_id", nullable = false)
+	private Order order;
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
@@ -88,7 +88,7 @@ public class ParticipationOrder extends BaseCreatedEntity {
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
-	private ParticipationOrderStatus status;
+	private SubOrderStatus status;
 
 	@Builder.Default
 	@Enumerated(EnumType.STRING)

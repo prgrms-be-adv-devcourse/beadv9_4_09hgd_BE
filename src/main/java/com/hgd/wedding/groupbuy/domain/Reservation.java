@@ -69,7 +69,6 @@ public class Reservation extends BaseEntity {
 	@Column(nullable = false)
 	private Long productId;
 
-	/** 주문 도메인의 checkout_item ID. */
 	@Column(nullable = false)
 	private Long orderItemId;
 
