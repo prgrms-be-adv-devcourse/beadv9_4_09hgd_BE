@@ -28,6 +28,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "groupbuy_participation",
+	schema = "groupbuy",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uk_groupbuy_participation_groupbuy_id_member_id", columnNames = {"groupbuy_id", "member_id"}),
 		@UniqueConstraint(name = "uk_groupbuy_participation_order_item_id", columnNames = "order_item_id"),

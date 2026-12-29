@@ -30,6 +30,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "payment_charge",
+	schema = "payment",
 	uniqueConstraints = @UniqueConstraint(name = "uk_payment_charge_pg_order_id", columnNames = "pg_order_id"),
 	indexes = {
 		@Index(name = "idx_payment_charge_wallet_id", columnList = "wallet_id"),

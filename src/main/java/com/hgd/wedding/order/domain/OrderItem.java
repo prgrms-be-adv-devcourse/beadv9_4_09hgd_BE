@@ -25,7 +25,7 @@ import lombok.NoArgsConstructor;
 
 /** 주문서 안의 상품 하나. */
 @Entity
-@Table(name = "order_item")
+@Table(name = "order_item", schema = "orders")
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

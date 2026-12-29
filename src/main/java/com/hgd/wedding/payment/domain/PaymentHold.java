@@ -28,6 +28,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "payment_hold",
+	schema = "payment",
 	uniqueConstraints = @UniqueConstraint(name = "uk_payment_hold_sub_order_id_installment_number", columnNames = {"sub_order_id", "installment_number"}),
 	indexes = {
 		@Index(name = "idx_payment_hold_wallet_id_status", columnList = "wallet_id, status"),

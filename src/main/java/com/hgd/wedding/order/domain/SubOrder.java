@@ -32,6 +32,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(
 	name = "sub_order",
+	schema = "orders",
 	uniqueConstraints = @UniqueConstraint(name = "uk_sub_order_order_item_id", columnNames = "order_item_id"),
 	indexes = {
 		@Index(name = "idx_sub_order_member_id_status", columnList = "member_id, status"),

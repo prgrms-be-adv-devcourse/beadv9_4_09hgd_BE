@@ -23,6 +23,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(
 	name = "product_studio_detail",
+	schema = "product",
 	uniqueConstraints = @UniqueConstraint(name = "uk_product_studio_detail_product_id", columnNames = "product_id")
 )
 @Getter
