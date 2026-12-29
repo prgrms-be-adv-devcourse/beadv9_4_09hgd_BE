@@ -103,7 +103,8 @@ public class Order extends BaseEntity {
 - 행 여러 개를 잠글 때는 ID 오름차순으로 잠가 데드락을 막습니다.
 - `AFTER_COMMIT` 리스너에서 DB를 바꾸려면 새 트랜잭션이 필요합니다. `@Transactional(propagation = REQUIRES_NEW)`를 함께 붙입니다.
 - 외부 API(토스페이먼츠)는 DB 락을 잡은 채로 호출하지 않습니다. **(제안)**
-- 에러 코드는 `UPPER_SNAKE`로 짓고 대상을 앞에 둡니다. 예: `PRODUCT_NOT_FOUND`, `SLOT_UNAVAILABLE`
+- 에러 코드는 `UPPER_SNAKE`로 짓고 대상을 앞에 둡니다. 예: `PRODUCT_NOT_FOUND`, `SLOT_UNAVAILABLE`. 공통 코드 `INVALID_INPUT`, `UNAUTHORIZED`, `FORBIDDEN`에는 도메인 접두사를 붙이지 않습니다.
+- API 명세의 응답 예시는 `data` 안의 값만 적어도 됩니다. 명세 맨 위에 그렇다고 한 줄 적습니다.
 
 ## 6. 테스트
 

@@ -113,11 +113,26 @@
 기본 경로는 `/api/v1`을 사용한다.
 
 ### 공통 응답 포맷
+모든 도메인의 HTTP API가 아래 형식을 쓴다. 최상위 필드는 `success`와 `data`(성공) 또는 `error`(실패)뿐이다.
+
 성공 (`200`/`201`):
 ```json
 {
   "success": true,
-  "data": { ... }
+  "data": { "productId": 10 }
+}
+```
+성공, 페이지가 있는 목록 (`page`는 0부터):
+```json
+{
+  "success": true,
+  "data": {
+    "content": [{ "subOrderId": 8001, "slotStartAt": "2027-03-14T10:00:00" }],
+    "page": 0,
+    "size": 20,
+    "totalElements": 1,
+    "totalPages": 1
+  }
 }
 ```
 실패 (`4xx`/`5xx`):
@@ -137,6 +152,11 @@
   }
 }
 ```
+- **`details`**: 항목별 사유나 추가 정보가 있을 때만 배열로 넣는다. 입력값 오류는 `{ "field": "amount", "reason": "1원 이상이어야 합니다." }` 형태로 넣는다.
+- **공통 에러 코드**: 입력값 오류 `400 INVALID_INPUT`, 토큰 없음·만료 `401 UNAUTHORIZED`, 권한 없음 `403 FORBIDDEN`. 더 구체적인 사유는 도메인별 코드(`SLOT_FORBIDDEN` 등)를 쓴다.
+- **시각**: 한국 시간을 `2027-03-14T10:00:00`처럼 오프셋 없이 보낸다.
+- **삭제**: `204 No Content`로 응답하고 본문은 없다.
+- **적용하지 않는 곳**: 도메인 간 내부 호출(`Facade`/`Port`)과 PG 웹훅 응답.
 
 ### 주요 엔드포인트 (대표)
 - `member`: `POST /api/v1/auth/signup`, `POST /api/v1/auth/login`, `POST /api/v1/auth/token/reissue`, `POST /api/v1/members/me/seller-profile`, `POST /api/v1/admin/seller-profiles/{id}/approve` (`/reject`)
