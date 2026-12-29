@@ -1,0 +1,8 @@
+.git
+.gradle
+.idea
+.vscode
+.env
+build
+bin
+out
