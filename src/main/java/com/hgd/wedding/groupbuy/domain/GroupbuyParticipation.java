@@ -24,13 +24,12 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/** 공구 참여. */
+/** 공구 참여. 취소하면 새 행으로 다시 참여할 수 있다. 부분 유니크 인덱스는 db/local/partial-index.sql에 있다. */
 @Entity
 @Table(
 	name = "groupbuy_participation",
 	schema = "groupbuy",
 	uniqueConstraints = {
-		@UniqueConstraint(name = "uk_groupbuy_participation_groupbuy_id_member_id", columnNames = {"groupbuy_id", "member_id"}),
 		@UniqueConstraint(name = "uk_groupbuy_participation_order_item_id", columnNames = "order_item_id"),
 		@UniqueConstraint(name = "uk_groupbuy_participation_reservation_id", columnNames = "reservation_id")
 	},

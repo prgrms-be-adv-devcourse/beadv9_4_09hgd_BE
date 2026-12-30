@@ -3,6 +3,10 @@ package com.hgd.wedding;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.hgd.wedding.groupbuy.domain.Groupbuy;
+import com.hgd.wedding.groupbuy.domain.GroupbuyParticipation;
+import com.hgd.wedding.groupbuy.domain.GroupbuyParticipationStatus;
+import com.hgd.wedding.groupbuy.domain.GroupbuyStatus;
 import com.hgd.wedding.member.domain.Member;
 import com.hgd.wedding.member.domain.MemberRole;
 import com.hgd.wedding.order.domain.OrderItemType;
@@ -80,6 +84,25 @@ class EntityMappingTests {
 		Reservation reservation = saveReservation(slot, 2L, ReservationStatus.CONFIRMED);
 
 		assertThat(reservation.getId()).isNotNull();
+	}
+
+	@Test
+	void 같은_공구에_유효한_참여는_회원마다_하나만_저장된다() {
+		Groupbuy groupbuy = saveGroupbuy();
+		saveParticipation(groupbuy, 1L, GroupbuyParticipationStatus.JOINED);
+
+		assertThatThrownBy(() -> saveParticipation(groupbuy, 2L, GroupbuyParticipationStatus.JOINED))
+			.isInstanceOf(ConstraintViolationException.class);
+	}
+
+	@Test
+	void 취소한_공구에_다시_참여할_수_있다() {
+		Groupbuy groupbuy = saveGroupbuy();
+		saveParticipation(groupbuy, 1L, GroupbuyParticipationStatus.CANCELED);
+
+		GroupbuyParticipation participation = saveParticipation(groupbuy, 2L, GroupbuyParticipationStatus.JOINED);
+
+		assertThat(participation.getId()).isNotNull();
 	}
 
 	@Test
@@ -177,6 +200,35 @@ class EntityMappingTests {
 			String schema = domain.equals("order") ? "orders" : domain;
 			assertThat(entity.getJavaType().getAnnotation(Table.class).schema()).isEqualTo(schema);
 		});
+	}
+
+	private Groupbuy saveGroupbuy() {
+		Groupbuy groupbuy = Groupbuy.builder()
+			.productId(1L)
+			.sellerId(1L)
+			.groupbuyPriceAmount(900_000)
+			.openAt(NOW)
+			.closeAt(NOW.plusDays(7))
+			.useStartDate(LocalDate.of(2027, 5, 1))
+			.useEndDate(LocalDate.of(2027, 6, 30))
+			.status(GroupbuyStatus.RECRUITING)
+			.build();
+		em.persist(groupbuy);
+		return groupbuy;
+	}
+
+	private GroupbuyParticipation saveParticipation(Groupbuy groupbuy, Long orderItemId, GroupbuyParticipationStatus status) {
+		GroupbuyParticipation participation = GroupbuyParticipation.builder()
+			.groupbuy(groupbuy)
+			.memberId(1L)
+			.orderItemId(orderItemId)
+			.reservationId(orderItemId)
+			.status(status)
+			.joinedAt(NOW)
+			.build();
+		em.persist(participation);
+		em.flush();
+		return participation;
 	}
 
 	private Slot saveSlot() {
