@@ -16,3 +16,7 @@ ALTER TABLE groupbuy.groupbuy_participation
     DROP CONSTRAINT IF EXISTS uk_groupbuy_participation_groupbuy_id_member_id;
 CREATE UNIQUE INDEX IF NOT EXISTS uk_groupbuy_participation_groupbuy_id_member_id_active
     ON groupbuy.groupbuy_participation (groupbuy_id, member_id) WHERE status <> 'CANCELED';
+
+-- 끝나지 않은 공구(오픈 전, 모집 중, 마감 처리 중)는 상품마다 1개. 끝나면 다시 열 수 있음
+CREATE UNIQUE INDEX IF NOT EXISTS uk_groupbuy_product_id_active
+    ON groupbuy.groupbuy (product_id) WHERE status IN ('SCHEDULED', 'RECRUITING', 'CLOSING');
