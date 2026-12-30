@@ -24,7 +24,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/** 소셜 로그인 연결(카카오·네이버·구글, 세미). */
+/** 소셜 로그인 연결(카카오·네이버·구글, 파이널). */
 @Entity
 @Table(
 	name = "member_social_account",
