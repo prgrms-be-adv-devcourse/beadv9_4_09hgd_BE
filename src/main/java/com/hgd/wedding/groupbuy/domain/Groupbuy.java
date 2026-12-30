@@ -53,11 +53,13 @@ public class Groupbuy extends BaseEntity {
 	@Column(nullable = false)
 	private long groupbuyPriceAmount;
 
+	/** 최소 인원. 판매자가 공구를 열 때 입력하고, 진행 중에는 바꿀 수 없다. */
 	@Builder.Default
 	@ColumnDefault("6")
 	@Column(nullable = false)
 	private int minTeamCount = 6;
 
+	/** 최대 인원. 판매자가 공구를 열 때 입력하고, 진행 중에는 바꿀 수 없다. */
 	@Builder.Default
 	@ColumnDefault("10")
 	@Column(nullable = false)
