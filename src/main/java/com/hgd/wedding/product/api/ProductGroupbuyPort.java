@@ -9,7 +9,7 @@ import java.util.List;
  */
 public interface ProductGroupbuyPort {
 
-	/** 끝나지 않은 공구(오픈 전, 모집 중, 마감 처리 중)가 있는지. 대표상품 삭제를 막을 때 쓴다. 일반상품 판매중지는 공구에 영향을 주지 않아 막지 않는다. */
+	/** 끝나지 않은 공구(오픈 전, 모집 중, 마감 처리 중)가 있는지. 판매중지와 삭제를 막을 때 쓴다. */
 	boolean existsActiveGroupbuy(Long productId);
 
 	/** 받은 상품 중 모집 중인 공구가 있는 상품 ID. 목록의 공구 진행 표시에 쓴다. */
