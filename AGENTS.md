@@ -12,7 +12,7 @@
 
 ```bash
 ./gradlew test          # 전체 단위·통합 테스트
-./gradlew check         # 지금은 테스트만 실행 (모듈 경계 테스트 포함, CI는 추가 예정)
+./gradlew check         # 지금은 테스트만 실행 (모듈 경계 테스트 포함, PR마다 CI가 자동 실행)
 ```
 
 ---
