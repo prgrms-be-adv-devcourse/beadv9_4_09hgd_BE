@@ -30,6 +30,7 @@ import org.hibernate.annotations.ColumnDefault;
 	schema = "member",
 	uniqueConstraints = {
 		@UniqueConstraint(name = "uk_member_email", columnNames = "email"),
+		@UniqueConstraint(name = "uk_member_nickname", columnNames = "nickname"),
 		@UniqueConstraint(name = "uk_member_phone_number_hash", columnNames = "phone_number_hash")
 	},
 	indexes = @Index(name = "idx_member_role_status", columnList = "role, status")
@@ -51,6 +52,10 @@ public class Member extends BaseEntity {
 
 	@Column(nullable = false, length = 100)
 	private String name;
+
+	/** 닉네임(A11). 가입할 때 필수지만 탈퇴하면 비우므로(G2) null을 허용한다. */
+	@Column(length = 20)
+	private String nickname;
 
 	private String phoneNumber;
 

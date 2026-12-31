@@ -65,7 +65,8 @@ public class SellerProfile extends BaseEntity {
 	@Column(nullable = false, length = 30)
 	private SellerProfileBusinessCategory businessCategory;
 
-	@Column(nullable = false, length = 20)
+	/** 업체 연락처. AES-256 암호문을 담을 수 있는 길이로 둔다. */
+	@Column(nullable = false, length = 255)
 	private String contactPhoneNumber;
 
 	@Column(nullable = false)
