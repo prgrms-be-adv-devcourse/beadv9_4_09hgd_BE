@@ -21,11 +21,13 @@ com.hgd.wedding
 
 | 패키지 | 넣는 것 | 다른 도메인에서 사용 |
 | --- | --- | --- |
-| `domain` | 엔티티, 상태 enum | 금지 |
+| `domain` | 엔티티, 상태 enum, 리포지토리 인터페이스 | 금지 |
 | `api` | `~Port`·`~Facade` 인터페이스와 그 입출력 타입, 이벤트 | 가능 |
 | `application` | 서비스, 이벤트 리스너, 스케줄러 | 금지 |
-| `infrastructure` | 리포지토리, 외부 API 연동 | 금지 |
+| `infrastructure` | 리포지토리 구현, 외부 API 연동 | 금지 |
 | `presentation` | 컨트롤러, 요청·응답 DTO | 금지 |
+
+- 리포지토리 인터페이스(`OrderRepository`)는 `domain`에, JPA로 구현한 것(`JpaOrderRepository`)은 `infrastructure`에 둡니다. 서비스는 `domain`의 인터페이스만 사용합니다. **(제안)**
 
 ## 2. 이름
 
@@ -48,6 +50,32 @@ com.hgd.wedding
 - enum 이름은 엔티티 이름으로 시작합니다. 상태는 `{엔티티}Status`이고, 그 밖에는 `OrderItemType`처럼 짓습니다. 값은 `UPPER_SNAKE`로 쓰고 취소는 `CANCELED`(L 하나)입니다.
 - JSON 필드는 컬럼 이름의 camelCase입니다. 예: `order_item_id` → `orderItemId`
 - 줄임말을 쓰지 않습니다. 예: `rcrtEndAt` 대신 `recruitEndAt`
+- 메서드 이름에서 뜻이 같은 동작에는 동사 하나만 씁니다. 예: 조회에 `get`과 `retrieve`를, 생성에 `create`와 `make`를 섞어 쓰지 않습니다. **(제안)**
+
+### DTO (제안)
+
+이름은 `{동사}{엔티티}{종류}`로 짓습니다. 표현 계층은 `Request`와 `Response`, 응용 계층은 `Command`와 `Query`로 끝냅니다.
+
+| 용도 | `presentation` | `application` | 동사 |
+| --- | --- | --- | --- |
+| 쓰기 | `{동사}{엔티티}Request` | `{동사}{엔티티}Command` | `Create`, `Update`, `Delete`, `Register`(등록), `Process`(그 밖의 업무 처리) |
+| 조회 | `{동사}{엔티티}Response` | `{동사}{엔티티}Query` | `Find`, `List`, `Get`, `Search` |
+
+조회 동사는 무엇을 돌려주는지에 따라 고릅니다.
+
+| 동사 | 돌려주는 것 | 예 |
+| --- | --- | --- |
+| `Find` | 엔티티 하나 | `FindOrderResponse` |
+| `List` | 목록 | `ListOrdersQuery` |
+| `Get` | 엔티티의 특정 값 | `GetWalletBalanceQuery` |
+| `Search` | 조건으로 찾은 결과 | `SearchProductsResponse` |
+
+### API 주소 (제안)
+
+- 자원 이름은 복수형 명사로 쓰고, 단어는 하이픈으로 잇습니다. 예: `/api/v1/cart-items`
+- 조회, 생성, 수정, 삭제는 HTTP 메서드로 나타내고 주소에 동사를 쓰지 않습니다.
+- 취소나 승인 같은 행위도 명사로 바꿔 `POST`로 만듭니다. 예: `POST /api/v1/sub-orders/{subOrderId}/cancellations`
+- API 명세와 `ARCHITECTURE.md`에 이미 있는 `/cancel`, `/approve` 같은 주소는 담당자와 바꾸기로 정하기 전까지 명세대로 구현합니다.
 
 ## 3. 코드 스타일
 
@@ -102,6 +130,7 @@ public class Order extends BaseEntity {
 - `@Transactional`은 서비스에 붙이고, 조회는 `readOnly = true`로 둡니다. **(제안)**
 - 행 여러 개를 잠글 때는 ID 오름차순으로 잠가 데드락을 막습니다.
 - `AFTER_COMMIT` 리스너에서 DB를 바꾸려면 새 트랜잭션이 필요합니다. `@Transactional(propagation = REQUIRES_NEW)`를 함께 붙입니다.
+- 공통 응답 형식으로 감싸는 클래스(`ApiResponse`)는 컨트롤러에서만 씁니다. 서비스는 자기 DTO를 반환합니다. **(제안)**
 - 외부 API(토스페이먼츠)는 DB 락을 잡은 채로 호출하지 않습니다. **(제안)**
 - 에러 코드는 `UPPER_SNAKE`로 짓고 대상을 앞에 둡니다. 예: `PRODUCT_NOT_FOUND`, `SLOT_UNAVAILABLE`. 공통 코드 `INVALID_INPUT`, `UNAUTHORIZED`, `FORBIDDEN`에는 도메인 접두사를 붙이지 않습니다.
 - API 명세의 응답 예시는 `data` 안의 값만 적어도 됩니다. 명세 맨 위에 그렇다고 한 줄 적습니다.
