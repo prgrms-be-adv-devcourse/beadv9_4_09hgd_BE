@@ -23,7 +23,7 @@ import lombok.NoArgsConstructor;
 
 import org.hibernate.annotations.ColumnDefault;
 
-/** 공동구매. */
+/** 공동구매. 끝나지 않은 공구를 상품마다 1개로 제한하는 부분 유니크 인덱스는 db/local/partial-index.sql에 있다. */
 @Entity
 @Table(
 	name = "groupbuy",
