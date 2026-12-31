@@ -70,14 +70,6 @@ com.hgd.wedding
 | `Get` | 엔티티의 특정 값 | `GetWalletBalanceQuery` |
 | `Search` | 조건으로 찾은 결과 | `SearchProductsResponse` |
 
-### API 주소 (제안)
-
-- 자원 이름은 복수형 명사로 쓰고, 단어는 하이픈으로 잇습니다. 예: `/api/v1/cart-items`
-- 조회, 생성, 수정, 삭제는 HTTP 메서드로 나타내고 주소에 동사를 쓰지 않습니다.
-- 취소나 승인 같은 행위도 명사로 바꿔 `POST`로 만듭니다. 예: `POST /api/v1/sub-orders/{subOrderId}/cancellations`
-- 예외로 로그인, 로그아웃, 토큰 재발급은 널리 쓰이는 표현이라 동사를 그대로 씁니다. 예: `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `POST /api/v1/auth/token/reissue`
-- API 명세와 `ARCHITECTURE.md`에 이미 있는 `/cancel`, `/approve` 같은 주소는 담당자와 바꾸기로 정하기 전까지 명세대로 구현합니다.
-
 ## 3. 코드 스타일
 
 - 들여쓰기는 탭입니다.
