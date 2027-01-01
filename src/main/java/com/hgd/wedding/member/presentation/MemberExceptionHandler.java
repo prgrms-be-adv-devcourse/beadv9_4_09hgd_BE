@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSourceResolvable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.method.ParameterErrors;
 import org.springframework.validation.method.ParameterValidationResult;
@@ -84,14 +86,21 @@ public class MemberExceptionHandler {
 		return toResponse(MemberErrorCode.INVALID_INPUT, List.of());
 	}
 
-	/** 예상하지 못한 오류. 415처럼 Spring이 상태를 정해 둔 예외는 500으로 바꾸지 않고 Spring에 맡긴다. */
+	/** 예상하지 못한 오류. Spring이 응답을 정하는 예외는 500으로 바꾸지 않고 다시 던진다. */
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MemberApiResponse<Void>> handleUnexpected(Exception exception) throws Exception {
-		if (exception instanceof ErrorResponse) {
+		if (isHandledBySpring(exception)) {
 			throw exception;
 		}
 		log.error("회원 API에서 예상하지 못한 오류가 발생했습니다.{}", describeWithoutMessage(exception));
 		return toResponse(MemberErrorCode.INTERNAL_SERVER_ERROR, List.of());
+	}
+
+	/** 415처럼 상태가 정해진 예외와, 보안 필터가 401이나 403으로 바꿔 줄 Spring Security 예외인지 확인한다. */
+	private boolean isHandledBySpring(Exception exception) {
+		return exception instanceof ErrorResponse
+			|| exception instanceof AuthenticationException
+			|| exception instanceof AccessDeniedException;
 	}
 
 	private ResponseEntity<MemberApiResponse<Void>> toResponse(

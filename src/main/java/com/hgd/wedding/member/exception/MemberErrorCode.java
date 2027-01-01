@@ -16,6 +16,14 @@ public enum MemberErrorCode {
 	UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
 	/** 권한 없음 */
 	FORBIDDEN(HttpStatus.FORBIDDEN, "접근 권한이 없습니다."),
+	/** 로그인 실패(F5). 이메일 없음, 비밀번호 틀림, 탈퇴 회원을 구분하지 않아 가입 여부가 드러나지 않게 한다. */
+	AUTH_INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "이메일 또는 비밀번호가 올바르지 않습니다."),
+	/** 로그인 5회 연속 실패로 10분 동안 잠김(A6). 잠긴 동안은 비밀번호가 맞아도 이 코드로 응답한다. */
+	AUTH_LOGIN_TEMPORARILY_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "로그인에 5회 실패해 10분 동안 잠겼습니다. 잠시 후 다시 시도해 주세요."),
+	/** Refresh Token이 없거나 만료됐거나 이미 사용됨. 탈퇴 회원의 재발급도 이 코드로 응답한다. */
+	AUTH_INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "로그인이 만료되었습니다. 다시 로그인해 주세요."),
+	/** 이용 정지된 회원. 로그인에서는 비밀번호가 맞을 때만 이 코드로 응답한다(F5). */
+	MEMBER_SUSPENDED(HttpStatus.FORBIDDEN, "이용이 정지된 회원입니다."),
 	/** 예상하지 못한 서버 오류(코드 이름은 팀에서 아직 정하지 않음). 자세한 원인은 응답에 넣지 않는다. */
 	INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "서버 오류가 발생했습니다.");
 

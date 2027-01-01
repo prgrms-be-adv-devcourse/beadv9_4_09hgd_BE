@@ -36,6 +36,40 @@ JDK 없이 배포용 이미지로 실행해 볼 때 사용합니다.
 docker compose --profile app up --build
 ```
 
+### 로그인 확인용 환경 변수
+
+회원가입 API가 생기기 전까지는 로컬 테스트 계정으로 로그인을 확인합니다. 둘 다 넣지 않아도 앱은 실행됩니다.
+
+| 환경 변수 | 용도 | 없으면 |
+| --- | --- | --- |
+| `LOCAL_TEST_ACCOUNT_PASSWORD` | `member@local.test`, `seller@local.test`, `admin@local.test` 계정의 비밀번호 | 계정을 만들지 않음 |
+| `JWT_SECRET` | Access Token 서명 키 | 켤 때마다 임시 키를 만듦. 다시 켜면 이전 Access Token을 쓸 수 없음 |
+
+실행 방법마다 넣는 곳이 다릅니다. `.env`는 Docker Compose만 읽고, `bootRun`이나 IntelliJ로 켠 앱은 읽지 않습니다.
+
+| 실행 방법 | 넣는 곳 |
+| --- | --- |
+| `./gradlew bootRun` | 같은 터미널에서 먼저 환경 변수로 지정 |
+| IntelliJ | Run > Edit Configurations > `WeddingApplication` > Environment variables |
+| `docker compose --profile app up --build` | `.env.example`을 복사한 `.env` |
+
+```bash
+# macOS, Linux, Git Bash
+export LOCAL_TEST_ACCOUNT_PASSWORD='원하는 비밀번호'
+./gradlew bootRun
+```
+
+```powershell
+# Windows PowerShell
+$env:LOCAL_TEST_ACCOUNT_PASSWORD = '원하는 비밀번호'
+.\gradlew.bat bootRun
+```
+
+- 서명 키는 `openssl rand -base64 32`로 만듭니다. Windows에서는 Git Bash에서 실행하세요.
+- 이미 만든 테스트 계정은 비밀번호를 바꿔도 그대로입니다. 바꾸려면 DB에서 그 계정을 지우고 앱을 다시 실행하세요.
+- `DB_PORT` 같은 DB 값은 `bootRun`으로 실행해도 `.env`가 적용됩니다. 앱이 함께 실행하는 Docker Compose가 읽기 때문입니다.
+- 비밀번호와 키는 커밋하지 마세요.
+
 ## 패키지 구조
 
 `com.hgd.wedding` 아래를 도메인별로 나눕니다. 엔티티는 각 도메인의 `domain` 패키지에 있습니다.
@@ -72,7 +106,7 @@ docker compose --profile app up --build
 docker build -t wedding .
 ```
 
-컨테이너에는 `DB_HOST`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` 환경 변수가 필요합니다. `DB_PORT`는 기본값이 5432입니다. 로드 밸런서의 헬스 체크 경로는 `/actuator/health/readiness`입니다.
+컨테이너에는 `DB_HOST`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET` 환경 변수가 필요합니다. `DB_PORT`는 기본값이 5432입니다. `JWT_SECRET`이 없으면 앱이 실행되지 않습니다. 프론트 화면 주소는 `CORS_ALLOWED_ORIGINS`에 쉼표로 나눠 적습니다. 비어 있으면 다른 주소의 화면에서 API를 부를 수 없습니다. 로드 밸런서의 헬스 체크 경로는 `/actuator/health/readiness`입니다.
 
 ## 테스트
 
