@@ -31,6 +31,9 @@ services:
       DB_NAME: ${DB_NAME:-wedding}
       DB_USERNAME: ${DB_USERNAME:-wedding}
       DB_PASSWORD: ${DB_PASSWORD:-wedding}
+      # 비워 두면 임시 서명 키를 쓰고, 테스트 계정은 만들지 않는다.
+      JWT_SECRET: ${JWT_SECRET:-}
+      LOCAL_TEST_ACCOUNT_PASSWORD: ${LOCAL_TEST_ACCOUNT_PASSWORD:-}
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:
