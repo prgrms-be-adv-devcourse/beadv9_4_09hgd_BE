@@ -12,7 +12,7 @@
 
 ```bash
 ./gradlew test          # 전체 단위·통합 테스트
-./gradlew check         # 지금은 테스트만 실행 (모듈 경계 규칙 검사와 CI는 추가 예정)
+./gradlew check         # 지금은 테스트만 실행 (모듈 경계 테스트 포함, PR마다 CI가 자동 실행)
 ```
 
 ---
@@ -20,7 +20,7 @@
 ## 2. 절대 위반 금지 규칙
 
 1. **모듈 경계 (MSA 고려)**
-   - 도메인 간 DB FK 금지(ID 컬럼만 참조), 타 도메인 Entity·Repository 직접 참조 및 Cross-schema JOIN 금지. 자동 검사가 생기기 전까지 직접 확인.
+   - 도메인 간 DB FK 금지(ID 컬럼만 참조), 타 도메인 Entity·Repository 직접 참조 및 Cross-schema JOIN 금지. `ModuleBoundaryTests`가 Entity·Repository 참조와 `product` → `groupbuy` 참조를 검사하고, 나머지는 직접 확인.
    - 모든 테이블의 소유 도메인은 하나이며, 주문 당시 업체명은 `order_item`과 `sub_order`의 `seller_name_snapshot`에 저장.
 2. **통신 원칙**
    - 즉시 응답이 필요한 조회·검증·15분 슬롯 선점은 대상 도메인의 공개 인터페이스(`Facade`/`Port`)로 동기 호출.
