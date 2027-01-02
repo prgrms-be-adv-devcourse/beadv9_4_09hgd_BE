@@ -24,6 +24,12 @@ public enum MemberErrorCode {
 	AUTH_INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "로그인이 만료되었습니다. 다시 로그인해 주세요."),
 	/** 이용 정지된 회원. 로그인에서는 비밀번호가 맞을 때만 이 코드로 응답한다(F5). */
 	MEMBER_SUSPENDED(HttpStatus.FORBIDDEN, "이용이 정지된 회원입니다."),
+	/** 회원 번호에 해당하는 회원이 없음. 탈퇴한 회원은 행이 남아 있어 이 코드가 아니다. */
+	MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다."),
+	/** 정지되었거나 탈퇴한 회원. 주문, 공구 참여, 충전 직전의 상태 확인에서만 쓴다. */
+	MEMBER_NOT_ACTIVE(HttpStatus.FORBIDDEN, "이용할 수 없는 회원입니다."),
+	/** 판매자 정보가 없거나 승인되지 않음 */
+	SELLER_PROFILE_NOT_FOUND(HttpStatus.NOT_FOUND, "판매자 정보를 찾을 수 없습니다."),
 	/** 예상하지 못한 서버 오류(코드 이름은 팀에서 아직 정하지 않음). 자세한 원인은 응답에 넣지 않는다. */
 	INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "서버 오류가 발생했습니다.");
 
