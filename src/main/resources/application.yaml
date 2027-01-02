@@ -29,3 +29,10 @@ member:
   cors:
     # 브라우저에서 이 서버를 부를 수 있는 화면 주소. 여러 개면 쉼표로 나누고, 비어 있으면 아무 주소도 허용하지 않는다.
     allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+
+# API 문서와 Swagger 화면. local에서만 켜고 그 밖의 환경에서는 모두 끈다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

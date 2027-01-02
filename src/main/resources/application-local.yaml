@@ -22,3 +22,9 @@ member:
   cors:
     # 로컬에서 띄운 프론트 화면 주소
     allowed-origins: http://localhost:3000,http://localhost:5173
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
